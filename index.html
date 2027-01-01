@@ -6,64 +6,101 @@
   suggestions and config live in the page's database; the systems (columns) come from
   config/main.machines. lessons.json beside this page holds the same lessons, and is shown
   when the database can't be read, for example when you aren't signed in.
+  The console at the top only reads progress. Each finished unit earns a badge, and Tok the
+  pixel llama hatches and grows with the badges. All art is original.
 -->
 <html lang="en"><head><meta charset="utf-8">
 <title>Local AI study plan (template)</title>
-<meta name="claude:search" content="A blank, shareable template: a syllabus and progress tracker for learning how AI works by running a small open-weight model at home: the model, the engine, the interface, all three together, then having it play a Pokémon game and training two kinds of small AI to compare. Six units plus an optional radio capstone, a status column per system, a prompt for making your own copy, and a second view with each lesson's outline, commands, terms and safety notes. Pale blue and ink with a pink accent and a diagram of the parts. Also: curriculum, course, study tracker, learning dashboard.">
+<meta name="claude:search" content="A blank, shareable template: a syllabus and progress tracker for learning how AI works by running a small open-weight model at home: the model, the engine, the interface, all three together, then having it play a Pokémon game and training two kinds of small AI to compare. Six units plus an optional radio capstone, a status column per system, a prompt for making your own copy, and a second view with each lesson's outline, commands, terms and safety notes. Bubblegum-pink header with a pale blue handheld console: its buttons browse the lessons while Tok, a pixel llama that hatches from an egg and grows as units are finished, walks a top-down game map with a town for each unit and a stop for each lesson. One badge per unit, and a diagram of the parts. Also: curriculum, course, study tracker, learning dashboard.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Pixelify+Sans:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&text=0123456789&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#06222e);--ink:light-dark(#06222e,#e6f5fa);--soft:light-dark(#45616c,#a3c1cc);--line:light-dark(#c5dde6,#24495a);--band:light-dark(#dff1f7,#0b3141);--hot:light-dark(#c4004f,#ff7dac);--ok:light-dark(#0b6b5d,#5fd0bb)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#06222e);--ink:light-dark(#06222e,#e6f5fa);--soft:light-dark(#45616c,#a3c1cc);--line:light-dark(#c5dde6,#24495a);--band:light-dark(#e2f4fa,#0b3141);--top:light-dark(#ff9cc2,#7d1746);--topink:light-dark(#2b0817,#fff);--gold:#ffcf3f;--case:light-dark(#bfe8f6,#8cc6da);--hot:light-dark(#c4004f,#ff7dac);--ok:light-dark(#0b6b5d,#5fd0bb)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;font-variant-ligatures:none!important}
 [hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,h4{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.1;margin:0}
-h1{font-size:clamp(34px,6vw,52px)}h2{font-size:29px;margin-bottom:14px}h3{font-size:20px;margin:26px 0 6px}h4{font-size:22px;margin:0 0 4px}h5{font-size:15px;margin:14px 0 2px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:58px}
+h1,h2,h3,h4{font-family:Silkscreen,"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(42px,6.4vw,68px);line-height:.98}h2{font-size:36px;margin-bottom:14px}h3{font-size:24px;margin:26px 0 6px}h4{font-size:24px;margin:0 0 4px}h5{font-size:15px;margin:14px 0 2px}
 a{color:var(--hot)}
 .band{padding:clamp(28px,4vw,52px) max(5vw,16px)}.band>*{max-width:1160px;margin-inline:auto}
-.tint,header{background:var(--band)}
-header p{margin-block:10px 0;font-size:18px}#next{font-weight:600}
-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--ink);color:var(--ink);font-weight:600;text-decoration:none}nav a[aria-current]{background:var(--ink);color:var(--bg)}
+.tint{background:var(--band)}header{background:var(--top);color:var(--topink)}
+header p{margin-block:10px 0;font-size:18px}#next{font-weight:700}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid;color:inherit;font-weight:700;text-decoration:none}nav a[aria-current]{background:var(--topink);color:var(--top)}
 /* The path a message takes; the dashed box marks what runs on the owner's computer. */
-.path{display:grid;grid-template-columns:1fr 3.2fr;gap:34px;margin-top:30px;align-items:stretch}
+.path{display:grid;grid-template-columns:1fr 3.2fr;gap:34px;align-items:stretch}
 .pc{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;border:2px dashed var(--ink);border-radius:14px;padding:34px 16px 16px;position:relative}
-.pc>em{position:absolute;top:7px;left:16px;font-style:normal;font-size:14px;font-weight:600}
+.pc>em{position:absolute;top:7px;left:16px;font-style:normal;font-size:14px;font-weight:700}
 .box{position:relative;background:var(--ink);color:var(--bg);border-radius:8px;padding:16px;display:flex;flex-direction:column;gap:4px;font-size:15px;line-height:1.4}
-.box strong{font:700 23px/1.1 "Space Grotesk",system-ui,sans-serif}.box span:last-child{margin-top:auto;padding-top:8px;font-weight:600}
-.ends{display:grid;gap:14px}.end{background:none;color:var(--ink);border:2px solid var(--ink);justify-content:center}
-.u{display:flex;flex-wrap:wrap;gap:0 14px}.u b{font-weight:600}.game{background:light-dark(#ff2e7e,#ff7dac);color:#06222e;border:0}
+.box strong{font:700 23px/1.1 Silkscreen,"Pixelify Sans","Trebuchet MS",system-ui,sans-serif}.box span:last-child{margin-top:auto;padding-top:8px;font-weight:700}
+.ends{display:grid;gap:14px}.end span:last-child{margin-top:0;padding-top:0}.end{background:none;color:var(--ink);border:2px solid var(--ink);justify-content:center}
+.u{display:flex;flex-wrap:wrap;gap:0 14px}.u b{font-weight:700}.game{background:light-dark(#ff2e7e,#ff7dac);color:#06222e;border:0}
 .box::after{content:"⇄";position:absolute;right:-28px;top:50%;translate:0 -50%;font-size:22px;line-height:1;color:var(--ink)}
 .pc .box:last-child::after{content:none}
 .row{display:grid;grid-template-columns:minmax(0,1fr) repeat(var(--n,2),84px);align-items:center;gap:4px}
-.head{position:sticky;top:0;background:var(--bg);z-index:1;font-size:14px;font-weight:600;padding-block:10px;border-bottom:2px solid var(--ink)}
+.head{position:sticky;top:0;background:var(--bg);z-index:1;font-size:14px;font-weight:700;padding-block:10px;border-bottom:2px solid var(--ink)}
 .head span+span{text-align:center;overflow-wrap:anywhere;line-height:1.2}.row b{text-align:center;font-size:21px;line-height:1;color:var(--soft)}.row b.passed{color:var(--ok)}.row b.in_progress{color:var(--hot)}
 .half,.row b.in_progress::before{content:"";display:inline-block;width:15px;height:15px;border:2px solid var(--hot);border-radius:50%;background:linear-gradient(90deg,var(--hot) 50%,transparent 50%);vertical-align:-2px}
 details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding-block:11px;list-style:none;min-height:44px}
 summary::-webkit-details-marker{display:none}summary:hover{background:var(--band)}
 .more{padding:2px 0 18px;max-width:75ch}.more p{margin:6px 0}.more button{margin-top:6px}
-dl{margin:8px 0;display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px 12px}dt{font-weight:600}dd{margin:0;overflow-wrap:anywhere}
-button,select{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:8px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+dl{margin:8px 0;display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px 12px}dt{font-weight:700}dd{margin:0;overflow-wrap:anywhere}
+button,select{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border-radius:8px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
 button{background:var(--ink);color:var(--bg)}:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
 .ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--line);padding:14px;border-radius:8px;font:14px/1.5 ui-monospace,monospace}
 code{font:.9em ui-monospace,monospace;overflow-wrap:anywhere}li{margin:5px 0}.guide>*{max-width:78ch}.guide ul,.guide ol{padding-left:22px;margin:6px 0}.soft{color:var(--soft)}
 article{border-top:1px solid var(--line);padding-block:12px}article p{margin:3px 0;max-width:75ch}
 #lp article{padding-block:22px;max-width:80ch}#lp article ul,#lp article ol{margin:4px 0;padding-left:22px}#lp code{background:var(--band);padding:1px 5px;border-radius:4px}
+/* Silkscreen supplies only the digits in headings: Pixelify's 2, 5 and 8 look alike. */
+/* The console: a handheld whose screen shows Tok walking a map, one town per unit */
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,640px);gap:28px clamp(24px,4vw,60px);align-items:center}
+header :focus-visible{outline-color:var(--topink)}
+.dev{display:grid;grid-template-columns:126px minmax(0,1fr) 84px;gap:16px;align-items:center;padding:20px 18px;background:var(--case);color:#06222e;border:4px solid #06222e;border-radius:64px 64px 84px 84px;box-shadow:inset 0 5px 0 #ffffff8c,inset 0 -9px 0 #06222e26,0 10px 0 #00000038}
+.scr{background:#fffbe9;border:6px solid #06222e;border-radius:14px;overflow:hidden}
+.scr{position:relative}.scr canvas{display:block;width:100%;aspect-ratio:160/96;cursor:pointer}
+#place{position:absolute;left:7px;top:7px;margin:0;padding:3px 9px 4px;background:#fffbe9;color:#06222e;border:3px solid #06222e;border-radius:7px;font:500 15px/1.1 "Pixelify Sans","Trebuchet MS",system-ui,sans-serif}#place:empty{display:none}
+.say{border-top:4px solid #06222e;padding:9px 12px 10px;min-height:128px;font:500 18px/1.2 Silkscreen,"Pixelify Sans","Trebuchet MS",system-ui,sans-serif}
+.say p{margin:0;font-size:inherit}.say .bar{display:flex;justify-content:space-between;gap:10px;color:#a3003f}#s-sel{margin-top:5px;font-size:20px;min-height:48px}
+.pips{display:flex;gap:5px;margin-top:7px}.pips i{width:13px;height:13px;border:2px solid #06222e;background:#fff}.pips i.on{background:var(--gold)}.pips i.cur{box-shadow:0 0 0 2px #fffbe9,0 0 0 4px #e0004f}
+.pad{display:grid;grid-template-columns:repeat(3,42px);grid-template-rows:repeat(3,42px);filter:drop-shadow(0 4px 0 #0000003d)}
+.dev button{min-height:0;padding:0;border:0;line-height:1;cursor:pointer}
+.pad button,.pad span{background:#06222e;color:#bfe8f6;font-size:15px;border-radius:0}.pad button:hover{background:#1c4a5c}.pad button:active{background:#e0004f}
+.pad .up{grid-area:1/2;border-radius:9px 9px 0 0}.pad .left{grid-area:2/1;border-radius:9px 0 0 9px}.pad span{grid-area:2/2}.pad .right{grid-area:2/3;border-radius:0 9px 9px 0}.pad .down{grid-area:3/2;border-radius:0 0 9px 9px}
+.ab{display:grid;gap:12px;justify-items:center;text-align:center;font-size:14px;font-weight:700;line-height:1.1}.ab div{display:grid;gap:7px;justify-items:center}
+.ab button{width:58px;height:58px;border-radius:50%;background:#e0004f;color:#fff;font:600 27px Silkscreen,"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;box-shadow:0 5px 0 #7a002b}.ab button:hover{background:#f5206c}.ab button:active{translate:0 4px;box-shadow:0 1px 0 #7a002b}.ab .b{background:#06222e;box-shadow:0 5px 0 #00000059}.ab .b:hover{background:#1c4a5c}
+.dev :focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 7px #06222e;z-index:1}
+/* Badges: one per unit, coloured in when every lesson in it is learned */
+#badges{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:34px}
+#badges a{display:grid;justify-items:center;align-content:start;gap:3px;color:inherit;text-decoration:none;text-align:center;font-weight:700;line-height:1.2;padding:8px 4px;border-radius:12px}#badges a:hover{background:#ffffff38}#badges small{font-size:14px;font-weight:400}
+.badge{display:grid;place-items:center;flex:none;width:60px;height:60px;background:light-dark(#fff,#06222e);color:light-dark(#06222e,#e6f5fa);border:4px dashed;border-radius:18px;rotate:45deg;scale:.82}
+.badge canvas{width:36px;height:36px;image-rendering:pixelated;rotate:-45deg}
+.badge.won{border-style:solid;border-color:#06222e;color:#06222e;background:var(--c);box-shadow:inset 5px 5px 0 #ffffff80}
+/* Each unit is a card with its badge */
+.mod{border:4px solid var(--ink);border-radius:20px;margin-top:22px;overflow:clip;background:var(--bg)}
+.mod>div+div{padding-inline:18px}.mod details:last-child{border-bottom:0}
+.cap{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:16px;align-items:center;padding:10px 18px;background:color-mix(in srgb,var(--c) 36%,var(--bg));border-bottom:4px solid var(--ink)}
+.cap h3{margin:0;font-size:28px}.cap>span:last-child{font-weight:700;white-space:nowrap}
+.head{padding-inline:22px}
+#lp h3{display:flex;gap:14px;align-items:center;font-size:32px;margin-top:34px}
+.box canvas{width:48px;height:48px;image-rendering:pixelated;margin-bottom:6px}
+@media(max-width:1060px){.top{grid-template-columns:minmax(0,1fr)}.dev{max-width:640px}}
 @media(max-width:860px){.path,.pc{grid-template-columns:1fr;gap:30px}.ends{grid-template-columns:1fr 1fr}.box::after{content:"⇅";right:auto;left:50%;top:auto;bottom:-27px;translate:-50% 0}}
 @media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) repeat(var(--n,2),62px)}.head{font-size:13px}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:8px}}
+@media(max-width:700px){#badges{grid-template-columns:repeat(3,minmax(0,1fr))}.cap{grid-template-columns:50px minmax(0,1fr);gap:0 12px;padding-inline:10px}.cap .badge{width:50px;height:50px;grid-row:1/3}.cap .badge canvas{width:24px;height:24px}.cap h3{font-size:24px}.mod>div+div{padding-inline:10px}.head{padding-inline:14px}
+.dev{grid-template-columns:126px minmax(0,1fr);border-radius:34px 34px 54px 54px;padding:16px 16px 24px}.scr{grid-column:1/-1;grid-row:1}.ab{grid-template-columns:auto auto;justify-content:end;gap:14px}.ab .b{order:-1}.ab div:last-child{order:-1;margin-top:22px}}
 </style></head><body>
-<header class="band"><h1>Local AI study plan</h1>
-<p id="sum">Loading progress…</p><p id="next"></p>
-<nav aria-label="Views"><a href="#syllabus">Syllabus</a><a href="#lesson-plans">Lesson plans</a></nav>
-<div class="path" role="group" aria-label="The path a message takes, and the unit that teaches each part">
-<div class="ends"><div class="box end"><strong>You</strong><span>type a message</span></div>
-<div class="box end game"><strong>Pokémon</strong><span>played by your chat model, then by AIs you train</span><span class="u"><b data-u="5">Unit 5</b><b data-u="6">Unit 6</b></span></div></div>
-<div class="pc"><em>All on your computer</em>
-<div class="box"><strong>Interface</strong><span>What you type into. It keeps the conversation.</span><span data-u="3">Unit 3</span></div>
-<div class="box"><strong>Engine</strong><span>The program that runs the model.</span><span data-u="2">Unit 2</span></div>
-<div class="box"><strong>Model</strong><span>A file of numbers that picks the next word.</span><span data-u="1">Unit 1</span></div></div>
-</div></header>
+<header class="band"><div class="top"><div><h1>Local AI study plan</h1>
+<p id="sum">Loading progress…</p><p id="next"></p><p id="tok"></p>
+<nav aria-label="Views"><a href="#syllabus">Syllabus</a><a href="#lesson-plans">Lesson plans</a></nav></div>
+<div class="dev" id="dev" role="group" aria-label="Lesson browser">
+<div class="pad"><button type="button" class="up" data-k="ArrowUp" aria-label="Previous unit">▲</button><button type="button" class="left" data-k="ArrowLeft" aria-label="Previous lesson">◀</button><span></span><button type="button" class="right" data-k="ArrowRight" aria-label="Next lesson">▶</button><button type="button" class="down" data-k="ArrowDown" aria-label="Next unit">▼</button></div>
+<div class="scr"><canvas id="world" width="480" height="288" role="img" aria-label="A top-down game map with a town for each unit and a stop for each lesson. Tok, a pixel llama, stands at the chosen lesson."></canvas><p id="place"></p>
+<div class="say"><p class="bar"><span id="s-unit">One moment…</span><span id="s-count"></span></p><p id="s-sel" aria-live="polite"></p><div class="pips" id="s-pips"></div></div></div>
+<div class="ab"><div><button type="button" data-k="a" aria-label="Open this lesson">A</button><span>Open</span></div><div><button type="button" class="b" data-k="b" aria-label="Go to the next lesson to learn">B</button><span>Next up</span></div></div></div></div>
+<div id="badges"></div></header>
 <main id="v-syllabus">
 <section class="band"><h2>Make your own copy</h2><div class="guide">
 <p>This is a blank template, so nobody's progress is stored here. You can read every lesson as it is. To track progress and have Claude teach you from it, make your own copy: paste this into Claude Code, or any Claude that can make artifacts.</p>
@@ -77,8 +114,18 @@ article{border-top:1px solid var(--line);padding-block:12px}article p{margin:3px
 6. Show me the result and give me the link.</pre>
 <p class="soft">What you need: a PC with a graphics card with about 8 GB of its own memory, roughly 30 GB of free disk space for everything, and time. Smaller models work on less. Units 5 and 6 need your own copy of Pokémon Red or Blue.</p>
 </div></section>
+<section class="band tint"><h2>How the parts fit together</h2>
+<div class="path" role="group" aria-label="The path a message takes, and the unit that teaches each part">
+<div class="ends"><div class="box end"><strong>You</strong><span>type a message</span></div>
+<div class="box end game"><canvas data-i="5"></canvas><strong>Pokémon</strong><span>played by your chat model, then by AIs you train</span><span class="u"><b data-u="5">Unit 5</b><b data-u="6">Unit 6</b></span></div></div>
+<div class="pc"><em>All on your computer</em>
+<div class="box"><canvas data-i="3"></canvas><strong>Interface</strong><span>What you type into. It keeps the conversation.</span><span data-u="3">Unit 3</span></div>
+<div class="box"><canvas data-i="2"></canvas><strong>Engine</strong><span>The program that runs the model.</span><span data-u="2">Unit 2</span></div>
+<div class="box"><canvas data-i="1"></canvas><strong>Model</strong><span>A file of numbers that picks the next word.</span><span data-u="1">Unit 1</span></div></div>
+</div></section>
 <section class="band"><h2>Syllabus</h2>
 <p class="soft">✓ passed &nbsp; <i class="half"></i> in progress &nbsp; ○ not started &nbsp; – not needed. Open a lesson for its goal, test and notes. Unit 4 joins the three parts together.</p>
+<p class="soft">The console above shows the course as a map. Each unit is a town, and the round stops beside it are its lessons, which color in as you learn them. Left and right walk Tok from lesson to lesson, through a cave to the next town when the road ends. Up and down take the main road to another town. You can also select a stop on the screen. A opens the lesson, and B returns to your next lesson. Learn every lesson in a unit to earn its badge. Tok hatches with the first one and grows with the rest.</p>
 <div class="row head" id="head"><span>Lesson</span></div>
 <div id="plan"></div></section>
 <section class="band tint"><h2>Capstone</h2>
@@ -196,6 +243,138 @@ const unitNo=l=>+(/\d+/.exec(l.unit||'')?.[0])||0;
 // Lesson numbers such as 2.3 come from the unit and the order within it.
 function nums(L){const r=new Map(),k={};for(const l of L){const u=unitNo(l);k[u]=(k[u]||0)+1;r.set(l.id,`${u}.${k[u]}`)}return r}
 const units=()=>D.lessons.filter(l=>!l.capstone),caps=()=>D.lessons.filter(l=>l.capstone);
+/* Pixel art, all original. One 12 by 12 picture per unit in order, then the radio for the capstone */
+const ART=['.########...|.#.....###..|.#.....#.#..|.#.#.#.####.|.#........#.|.#.##.#.#.#.|.#........#.|.#.#.##.#.#.|.#........#.|.#.#.#.##.#.|.#........#.|.##########.',
+'....####....|.##.####.##.|.##########.|..########..|####....####|####....####|####....####|####....####|..########..|.##########.|.##.####.##.|....####....',
+'............|.##########.|#..........#|#.#........#|#..#.......#|#...#......#|#..#.......#|#.#..####..#|#..........#|.###.######.|...##.......|...#........',
+'....####....|....#..#....|....#..#....|....####....|.....##.....|..########..|..#......#..|####....####|#..#....#..#|#..#....#..#|####....####|............',
+'............|............|..########..|.#........#.|#..#....##.#|#.###...##.#|#..#..##...#|#.....##...#|#...####...#|#..#....#..#|.##......##.|............',
+'............|............|.##......##.|.##......##.|###......###|############|############|###......###|.##......##.|.##......##.|............|............',
+'.#........#.|#..#....#..#|#.#..##..#.#|#.#..##..#.#|#..#.##.#..#|.#...##...#.|.....##.....|....####....|....#..#....|...######...|...#....#...|..########..'];
+const HUE=['#ffcf3f','#ff9a5c','#7fd6f5','#8fdc8a','#ff8fbb','#c9a8ff'];
+/* Tok: an egg, then a hatchling, then a llama. Letters are colours from INK */
+const INK={k:'#06222e',w:'#fff6e0',s:'#e8c9a0',p:'#ff7dac',b:'#5cc3e8',y:'#ffcf3f'};
+const EGG='....kkkk....|...kwwwwk...|..kwwwwwwk..|.kwwppwwwwk.|.kwpppwwwwk.|kwwppwwwwwwk|kwwwwwwwbbwk|kwwwwwwbbbbk|kwbbwwwwbbwk|kwbbbwwwwwsk|kwwbwwwppwsk|.kwwwwwppsk.|..kswwwssk..|...kkkkkk...',
+HATCH='.kk........kk.|kwpk......kpwk|kwpk......kpwk|kwwkkkkkkkkwwk|.kwwwwwwwwwwk.|.kwwwwwwwwwwk.|.kwkwwwwwwkwk.|.kwkwwsswwkwk.|.kpwwskkswwpk.|.kwwwsssswwwk.|.kkwwwwwwwwkk.|kbkkwkkwkkwkbk|kwbwkwwkwwkwwk|kwwwwwwbbwwwwk|.kswwwwbbwwsk.|..kkkkkkkkkk..',
+LLAMA='...........k.k......|..........kwkwk.....|..........kpkpk.....|.........kwwwwwk....|........kwwwwwwwk...|........kwwwwkwwkk..|........kwwwwkwwssk.|........kwwwpwwsksk.|........kwwwwwwsssk.|........kwwwwwwkkk..|.kk.....kwwwwwk.....|kwwkkkkkkwwwwwk.....|kwwwwwwwwwwwwwk.....|.kwwwwwwwwwwwwk.....|.kwwwwwwwwwwwwk.....|.kwwwwwwwwwwwsk.....|.kswwwwwwwwwssk.....',
+/* The llama from the front and from behind, for walking down and up the map */
+FRONT='..kk......kk..|.kwpk....kpwk.|.kwpk.kk.kpwk.|.kwwkwwwwkwwk.|..kwwwwwwwwk..|..kwwwwwwwwk..|..kwkwwwwkwk..|..kwkwsswkwk..|..kpwskkswpk..|..kwwsssswwk..|...kwwwwwwk...|..kwwwwwwwwk..|.kwwwwwwwwwwk.|.kwwwwwwwwwwk.|.kwwwwwwwwwwk.|.kwwwwwwwwwwk.|.kwwwwwwwwwwk.',
+BACK='..kk......kk..|.kwwk....kwwk.|.kwwk.kk.kwwk.|.kwwkwwwwkwwk.|..kwwwwwwwwk..|..kwwwwwwwwk..|..kwwwwwwwwk..|..kwwwwwwwwk..|..kwwwwwwwwk..|..kwwwwwwwwk..|...kwwwwwwk...|..kwwwwwwwwk..|.kwwwwwwwwwwk.|.kwwwkkkkwwwk.|.kwwwkwwkwwwk.|.kwwwwkkwwwwk.|.kwwwwwwwwwwk.',
+FEET=['..kwwkkkkwwk..|..kwwk..kwwk..|..kkkk..kkkk..','..kwwkkkkkkk..|..kwwk........|..kkkk........','..kkkkkkkwwk..|........kwwk..|........kkkk..'],
+LEGS=['..kwwkkkkkkwwk......|..kwwk....kwwk......|..kkkk....kkkk......','..kwwkkkkkkwwk......|...kwwk..kwwk.......|...kkkk..kkkk.......'];
+const draw=(c,a,x,y,ink,flip)=>a.split('|').forEach((t,j)=>[...t].forEach((v,i)=>{const f=ink?v==='#'&&ink:INK[v];if(f){c.fillStyle=f;c.fillRect(flip?x+t.length-1-i:x+i,y+j,1,1)}}));
+const icon=(n,c=el('canvas'))=>{c.width=c.height=12;c.setAttribute('aria-hidden','true');c.dataset.i=n;return c};
+/* Icons take the text colour around them, so they are redrawn when the theme changes */
+const paint=()=>{for(const c of document.querySelectorAll('canvas[data-i]')){const g=c.getContext('2d');g.clearRect(0,0,12,12);if(ART[c.dataset.i-1])draw(g,ART[c.dataset.i-1],0,0,getComputedStyle(c).color)}};
+document.querySelectorAll('canvas[data-i]').forEach(c=>icon(c.dataset.i,c));
+const badge=(i,won)=>{const s=el('span',null,'badge'+(won?' won':''));s.style.setProperty('--c',HUE[i%6]);s.append(icon(i+1));return s};
+let at='',G=[],NO=new Map(),gu=0,gl=0,moved=false,beat=0,raf=0;
+const still=matchMedia('(prefers-reduced-motion:reduce)'),mqDark=matchMedia('(prefers-color-scheme:dark)');
+const won=g=>g.L.every(done),wins=()=>G.filter(won).length;
+/* The map, in 16-pixel tiles. Every unit takes five rows: a town on the left and its road in the
+   third row, heading right. The main road runs down column 2 and joins the towns. */
+const T=16,COLS=20,UH=5,ROAD=2,VW=160,VH=96;
+const PLACE=['Tokenfield','Gearford','Prompt Bay','Threeways','Buttonbury','Mount Repeat'];
+const LAND=[['#9be08a','#74c869','#3f9a55'],['#e3d27c','#c7b257','#8f9a3f'],['#f6e3a6','#e2c77c','#4ba36b'],['#7fce8c','#5bb06c','#2c7f50'],['#b9e37f','#93c957','#4f9e4a'],['#eef6fb','#c9dfec','#6fa3b5']];
+const stop=(i,j)=>({x:(5+2*j)*T,y:(i*UH+2)*T});
+const lens=()=>G.length?G.map(g=>g.L.length):[3,5,5,4,6,6];
+let map=null,key='',tok=null,way=[],face='down',pace=1,fade=0,last=0;
+/* Draws the whole map once, and again only when the theme or progress changes */
+function chart(night){
+ const N=lens(),m=el('canvas');m.width=COLS*T;m.height=N.length*UH*T;const c=m.getContext('2d'),K='#06222e';
+ const b=(f,x,y,w,h)=>{c.fillStyle=f;c.fillRect(x,y,w,h)};
+ const disc=(f,x,y,q)=>{for(let k=-q;k<=q;k++){const w=Math.round(Math.sqrt(q*q-k*k+q*.6));b(f,x-w,y+k,2*w,1)}};
+ const tree=(x,y,f,snow)=>{b('#00000026',x+2,y+13,12,3);b(K,x+5,y+10,6,6);b('#a8683a',x+6,y+10,4,5);disc(K,x+8,y+6,7);disc(f,x+8,y+6,6);b(snow?'#fff':'#ffffff55',x+4,y+2,6,2);b(snow?'#fff':'#ffffff55',x+3,y+4,3,2)};
+ const rock=(x,y)=>{b(K,x+1,y+4,14,12);b(K,x+3,y+2,10,2);b('#a99bb0',x+2,y+5,12,10);b('#cfc4d4',x+4,y+3,7,4);b('#7d6f88',x+2,y+12,12,3)};
+ const tuft=(x,y,f)=>{for(const[p,q]of[[1,2],[8,2],[4,8],[11,8]]){b(f,x+p,y+q+2,1,4);b(f,x+p+2,y+q,1,6);b(f,x+p+4,y+q+2,1,4)}};
+ const bloom=(x,y,f)=>{for(const[p,q]of[[2,3],[10,9]]){b(f,x+p,y+q+1,4,2);b(f,x+p+1,y+q,2,4);b('#fff6c9',x+p+1,y+q+1,2,2)}};
+ const water=(x,y)=>{b('#5cc3e8',x,y,T,T);b('#c6eefb',x+2,y+4,5,1);b('#c6eefb',x+9,y+11,5,1)};
+ const way=(x,y)=>{b('#f2d79a',x,y,T,T);b('#dfbb74',x+3,y+4,2,1);b('#dfbb74',x+11,y+10,2,1)};
+ const cave=(x,y,right)=>{b(K,x,y-10,T,26);b('#a99bb0',x+1,y-9,14,24);b('#cfc4d4',x+3,y-8,8,3);b('#7d6f88',x+1,y-2,14,2);const o=right?0:4;b(K,x+o,y+1,12,15);b(K,x+o+2,y-1,8,2);b('#1b3b4b',x+o+(right?3:1),y+4,8,12)};
+ const town=(x,y,i,w)=>{b('#00000026',x+3,y+30,44,3);b(K,x+2,y+13,44,19);b('#fff3d6',x+3,y+14,42,17);for(let k=0;k<15;k++){const s=Math.max(0,7-k);b(K,x+s,y+k,48-2*s,1);if(k>0)b(k>12?'#00000000':HUE[i%6],x+s+1,y+k,46-2*s,1)}
+  b('#ffffff66',x+8,y+2,32,1);b('#00000030',x+1,y+11,46,2);b(K,x+17,y,14,14);b('#fffbe9',x+18,y+1,12,12);draw(c,ART[i]||ART[0],x+18,y+1,K);
+  b(K,x+19,y+18,10,14);b('#c46a3d',x+20,y+19,8,12);b(INK.y,x+26,y+25,1,2);for(const q of[7,33]){b(K,x+q,y+18,8,8);b(night?'#ffe27a':'#a5e3f5',x+q+1,y+19,6,6);b(K,x+q+3,y+19,1,6)}
+  if(w){b(K,x+41,y-1,1,14);b(INK.y,x+34,y-1,7,5)}};
+ N.forEach((n,i)=>{const[g,g2,leaf]=LAND[i%6],Y=i*UH*T,end=5+2*n,snow=i%6===5,won1=G[i]&&won(G[i]);b(g,0,Y,COLS*T,UH*T);
+  for(let y=0;y<UH;y++)for(let x=0;x<COLS;x++){const q=(x*7+y*13+i*5)%11,X=x*T,V=Y+y*T;if(q%3===0){b(g2,X+3+q%5,V+5,2,1);b(g2,X+9,V+11-q%4,2,1)}}
+  /* Roads: along the lessons, and down the main road to the next town */
+  for(let x=i?0:ROAD;x<=end;x++)way(x*T,Y+2*T);if(i)for(let y=0;y<2;y++)way(ROAD*T,Y+y*T);if(i<N.length-1)for(let y=3;y<UH;y++)way(ROAD*T,Y+y*T);
+  for(let x=0;x<COLS;x++){const X=x*T,q=(x*5+i*3)%7;
+   if(x!==ROAD||i===N.length-1)tree(X,Y+4*T,leaf,snow);
+   if(x>end){tree(X,Y+T,leaf,snow);tree(X,Y+2*T,leaf,snow);tree(X,Y+3*T,leaf,snow)}
+   else if(x>5){if(i%6===2){if(x<end)water(X,Y+3*T)}else if(q<2)(i%6===1||snow?rock:i%6===3?(a,b)=>tree(a,b,leaf):(a,b)=>bloom(a,b,i%6===4?'#ff7dac':'#fff'))(X,Y+3*T);else if(q<4)tuft(X,Y+3*T,leaf);
+    if(x<end&&x>6){if(q===1||q===4)tuft(X,Y+T,leaf);else if(q===2)bloom(X,Y+T,i%2?'#ff7dac':'#fff');else if(q===6)(snow||i%6===1?rock:(a,b)=>tree(a,b,leaf))(X,Y+T)}}
+   if(x>5&&i===0)tree(X,Y,leaf)}
+  if(i%6===2){b('#fffbe9',6*T,Y+3*T,(end-6)*T,2);b('#3a9cc4',6*T,Y+4*T-1,(end-6)*T,1)}
+  if(!i){tree(0,Y+T,leaf);tree(0,Y+2*T,leaf);tree(0,Y+3*T,leaf);tree(T,Y+2*T,leaf);tree(0,Y,leaf);tree(T,Y,leaf)}else cave(0,Y+2*T,false);
+  town(3*T,Y,i,won1);bloom(3*T,Y+3*T,HUE[i%6]);bloom(4*T,Y+3*T,HUE[i%6]);
+  if(i<N.length-1)cave(end*T,Y+2*T,true);else{const X=end*T,V=Y+2*T;b(K,X+2,V+8,12,8);b('#cfc4d4',X+3,V+9,10,6);draw(c,'.....k.....|....kyk....|kkkkkykkkkk|kyyyyyyyyyk|.kyyyyyyyk.|..kyyyyyk..|.kyyykyyyk.|.kyyk.kyyk.|.kkk...kkk.',X+2,V-1,0)}
+  for(let j=0;j<n;j++){const s=stop(i,j),d=G[i]&&done(G[i].L[j]);disc(K,s.x+8,s.y+8,6);disc(d?HUE[i%6]:'#fffbe9',s.x+8,s.y+8,4);if(d)b('#ffffff99',s.x+5,s.y+5,3,2)}});
+ if(night){b('#14205a66',0,0,m.width,m.height);N.forEach((n,i)=>{for(const q of[7,33])b('#ffe27a',3*T+q+1,i*UH*T+19,6,6)})}
+ return m}
+function world(){
+ const cv=$('world'),c=cv.getContext('2d'),t=document.documentElement.dataset.theme,night=t?t==='dark':mqDark.matches,n=wins();
+ const k=night+G.map(g=>g.L.map(l=>+done(l)).join('')).join();if(k!==key||!map){key=k;map=chart(night)}
+ const P=tok||stop(0,0),walk=way.length>0,X=Math.round(P.x),Y=Math.round(P.y),clamp=(v,m)=>Math.max(0,Math.min(m,v)),ox=clamp(X+8-VW/2,map.width-VW),oy=clamp(Y+8-VH/2,map.height-VH);
+ c.setTransform(3,0,0,3,0,0);c.imageSmoothingEnabled=false;c.drawImage(map,-ox,-oy);c.translate(-ox,-oy);
+ const box=(f,x,y,w,h)=>{c.fillStyle=f;c.fillRect(x,y,w,h)};
+ if(!walk&&G.length){const s=stop(gu,gl),q=beat%2;c.strokeStyle='#e0004f';c.lineWidth=2;c.strokeRect(s.x-q+.5,s.y-q+1.5,15+2*q,14+2*q)}
+ if(G.length){const hop=walk?Math.floor((X+Y)/6)&1:beat%2,cx=X+8,fy=Y+13;box('#0000002e',cx-6,fy-1,12,3);
+  if(!n)draw(c,EGG,cx-6+(walk?0:beat%6===4?1:beat%6===5?-1:0),fy-14-(walk?hop*3:0),0);
+  else if(n===1)draw(c,HATCH,cx-7,fy-16-hop*(walk?3:1),0);
+  else if(face==='left'||face==='right'){const f=face==='left',x=cx-10,y=fy-20-(walk?hop:0),at=(q,a,b,w,h)=>box(q,f?x+20-a-w:x+a,y+b,w,h);
+   draw(c,LLAMA,x,y,0,f);draw(c,LEGS[walk?hop:0],x,y+17,0,f);
+   if(n>2){at('#e0004f',9,10,6,2);at('#e0004f',9,12,2,3)}if(n>3){at('#5cc3e8',3,12,5,4);at(INK.y,3,15,5,1)}if(n>4)draw(c,'y.y.y|yyyyy',f?x+5:x+10,y+1,0)}
+  else{const up=face==='up',x=cx-7,y=fy-20;draw(c,up?BACK:FRONT,x,y,0);draw(c,FEET[walk?1+hop:0],x,y+17,0);
+   if(!walk&&beat%7===6){box(INK.w,x+4,y+6,1,1);box(INK.w,x+9,y+6,1,1)}
+   if(n>2){box('#e0004f',x+3,y+10,8,2);if(!up)box('#e0004f',x+8,y+12,2,3)}if(n>3)for(const a of[2,10]){box('#5cc3e8',x+a,y+12,2,4);box(INK.y,x+a,y+15,2,1)}if(n>4)draw(c,'y.y.y|yyyyy',x+5,y+1,0)}
+  if(n>5){const q=beat%2;for(const[a,b]of[[-14,-16],[11,-21],[13,-6]])box(INK.y,cx+a+q,fy+b-q,2,2)}}
+ if(fade>0){c.setTransform(1,0,0,1,0,0);box(`rgba(6,34,46,${Math.min(1,fade)})`,0,0,480,288)}
+}
+/* Plans the walk: along the road, or by the main road to another town. cave: 1 leaves by the right-hand cave, -1 by the left */
+function route2(cave){
+ const s=stop(gu,gl),main=ROAD*T;if(!tok||still.matches){tok={...s};way=[];face='down';return}
+ const here=Math.round((tok.y/T-2)/UH),y=(here*UH+2)*T;way=[];
+ if(cave&&tok.y===y){way.push({x:cave>0?(5+2*lens()[here])*T:0,y});way.push({x:cave>0?0:(5+2*lens()[gu])*T,y:s.y,jump:true})}
+ else if(tok.y!==s.y){if(tok.x!==main)way.push({x:main,y:tok.y});way.push({x:main,y:s.y})}
+ way.push(s);let d=0,p=tok;for(const w of way){if(!w.jump)d+=Math.abs(w.x-p.x)+Math.abs(w.y-p.y);p=w}pace=Math.max(70,d/1.5);
+}
+function stroll(now){
+ raf=0;const dt=Math.min(.05,last?(now-last)/1000:.016);last=now;let left=pace*dt;
+ if(fade>0)fade=Math.max(0,fade-dt*2.6);
+ while(way.length&&left>0){const w=way[0];if(w.jump){tok={x:w.x,y:w.y};fade=1.15;way.shift();continue}
+  const dx=w.x-tok.x,dy=w.y-tok.y,d=Math.abs(dx)+Math.abs(dy);if(d)face=dx>0?'right':dx<0?'left':dy>0?'down':'up';
+  if(d<=left){tok={x:w.x,y:w.y};left-=d;way.shift()}else{tok.x+=Math.sign(dx)*left;tok.y+=Math.sign(dy)*left;left=0}}
+ if(way.length||fade>0)raf=requestAnimationFrame(stroll);else{last=0;face='down'}world()}
+const TOK=['Tok is still an egg. Earn a badge to hatch it.','Tok has hatched!','Tok can walk now.','Tok got a scarf.','Tok packed a blanket for the road.','Tok earned a crown. One badge to go!','Tok is fully grown. You have every badge!'];
+function dev(cave){
+ if(!G.length)return;
+ if(!moved){const i=G.findIndex(g=>!won(g));gu=i<0?G.length-1:i;gl=Math.max(0,G[gu].L.findIndex(l=>!done(l)))}
+ gu=Math.min(gu,G.length-1);const g=G[gu],l=g.L[gl=Math.min(gl,g.L.length-1)],n=wins();
+ $('s-unit').textContent=g.name;$('s-count').textContent=`${g.L.filter(done).length}/${g.L.length}`;
+ $('s-sel').textContent=`${done(l)?'✓':'▸'} ${NO.get(l.id)} ${l.title}`;
+ $('s-pips').replaceChildren(...g.L.map((x,i)=>el('i',null,(done(x)?'on ':'')+(i===gl?'cur':''))));
+ $('tok').textContent=TOK[n===G.length?6:Math.min(n,5)];
+ $('badges').replaceChildren(...G.map((g,i)=>{const a=el('a'),k=g.L.filter(done).length,[x,...y]=g.name.split(':');a.href='#syllabus';a.append(badge(i,won(g)),el('span',y.join(':').trim()||x),el('small',won(g)?'Badge earned':`${k} of ${g.L.length}`));a.addEventListener('click',e=>{e.preventDefault();const lp=!$('v-plans').hidden;$((lp?'lu-':'un-')+(i+1))?.scrollIntoView()});return a}));
+ $('place').textContent=PLACE[gu]||'';paint();const q=gu+'.'+gl;if(q!==at){at=q;route2(cave)}if(!raf){last=0;raf=requestAnimationFrame(stroll)}
+}
+function press(k){
+ if(!G.length)return;const n=G.length,m=G[gu].L.length;let cave=0;
+ if(k==='a'){const id=G[gu].L[gl].id,lp=!$('v-plans').hidden,t=$((lp?'lp-':'ls-')+id);if(t&&!lp)t.open=true;t?.scrollIntoView({block:lp?'start':'center'});return}
+ moved=k!=='b';
+ /* The course is one path: lessons run on into the next or previous unit, and up and down jump a whole unit */
+ if(k==='ArrowRight'){if(gl<m-1)gl++;else if(gu<n-1){gu++;gl=0;cave=1}}
+ else if(k==='ArrowLeft'){if(gl>0)gl--;else if(gu>0){gl=G[--gu].L.length-1;cave=-1}}
+ else if(k==='ArrowUp'&&gu>0||k==='ArrowDown'&&gu<n-1){gu+=k==='ArrowUp'?-1:1;gl=Math.max(0,G[gu].L.findIndex(l=>!done(l)))}
+ dev(cave)}
+$('dev').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.k;if(k)press(k)});
+$('dev').addEventListener('keydown',e=>{if(/^Arrow/.test(e.key)&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!e.shiftKey){e.preventDefault();press(e.key)}});
+/* Selecting the screen picks the nearest stop in view */
+$('world').addEventListener('click',e=>{if(!G.length||!tok)return;const b=$('world').getBoundingClientRect(),cl=(v,m)=>Math.max(0,Math.min(m,v)),x=(e.clientX-b.left)/b.width*VW+cl(tok.x+8-VW/2,map.width-VW),y=(e.clientY-b.top)/b.height*VH+cl(tok.y+8-VH/2,map.height-VH);
+ let best=18,f=null;G.forEach((g,i)=>g.L.forEach((l,j)=>{const s=stop(i,j),d=Math.hypot(s.x+8-x,s.y+6-y);if(d<best){best=d;f=[i,j]}}));if(f){moved=true;[gu,gl]=f;dev()}});
+setInterval(()=>{if(!document.hidden&&!still.matches&&!raf){beat++;world()}},600);
+const theme=new MutationObserver(()=>{paint();world()});theme.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});mqDark.addEventListener('change',()=>{paint();world()});
+paint();world();
 function openPlan(id){const g=el('button','Full lesson plan');g.type='button';g.addEventListener('click',()=>{goTo=id;location.hash='lesson-plans'});return g}
 function cap(){
  const b=$('cap');b.replaceChildren();
@@ -214,17 +393,18 @@ function plan(){
  const n=L.find(l=>!done(l)),now=n&&D.machines.some(m=>st(n.id,m.id)==='in_progress');
  $('next').textContent=n?`${blank?'Start with':now?'In progress':'Next up'}: ${no.get(n.id)} ${n.title}`:'Every lesson is done.';
  for(const s of document.querySelectorAll('[data-u]')){const u=L.filter(l=>unitNo(l)===+s.dataset.u);s.textContent=blank?`Unit ${s.dataset.u}: ${u.length} lessons`:`Unit ${s.dataset.u}: ${u.filter(done).length} of ${u.length}`}
- let u;
+ let u,mod;NO=no;G=[];
  for(const l of L){
-  if(l.unit!==u){u=l.unit;box.append(el('h3',u||''))}
-  const d=el('details'),s=el('summary',null,'row');d.open=open.has(l.id);
+  if(l.unit!==u){u=l.unit;const U=L.filter(x=>x.unit===u),k=U.filter(done).length,s=el('section',null,'mod'),c=el('div',null,'cap');s.id='un-'+(G.length+1);s.style.setProperty('--c',HUE[G.length%6]);c.append(badge(G.length,k===U.length),el('h3',u||''),el('span',`${k} of ${U.length} learned`));mod=el('div');s.append(c,mod);box.append(s);G.push({name:u||'',L:U})}
+  const d=el('details'),s=el('summary',null,'row');d.id='ls-'+l.id;d.open=open.has(l.id);
   d.addEventListener('toggle',()=>d.open?open.add(l.id):open.delete(l.id));
   s.append(el('span',`${no.get(l.id)} ${l.title||l.id}`));
   for(const m of D.machines){const k=st(l.id,m.id),b=el('b',M[k][0],k);b.setAttribute('role','img');b.title=`${m.name||m.id}: ${M[k][1]}`;b.setAttribute('aria-label',b.title);s.append(b)}
   const x=el('div',null,'more');x.append(el('p','Goal: '+(l.goal||'')),el('p','Test: '+(l.test||'')),el('p','Counts as learned on: '+mainOf(l).map(label).join(' or '),'soft'));
   const dl=el('dl');
   for(const m of D.machines){const p=prog(l.id,m.id),t=[l.notes?.[m.id]??l.notes?.[m.kind],p&&`${M[st(l.id,m.id)][1]}${p.date?', '+p.date:''}${p.notes?': '+p.notes:''}`].filter(Boolean);if(t.length){const dd=el('dd');dd.append(...t.map(v=>el('div',v)));dl.append(el('dt',m.name||m.id),dd)}}
-  if(dl.children.length)x.append(dl);x.append(openPlan(l.id));d.append(s,x);box.append(d)}
+  if(dl.children.length)x.append(dl);x.append(openPlan(l.id));d.append(s,x);mod.append(d)}
+ dev();
 }
 const PF=[['before','Before you start'],['covers','What’s covered'],['steps','Session outline'],['commands','Key commands'],['terms','New terms'],['safety','Safety']];
 function lps(){
@@ -238,8 +418,9 @@ function lps(){
   a.append(el('h5','Hands-on test'),el('p',l.test||''));
   for(const[k,v]of Object.entries(l.notes||{}))a.append(el('p',`${label(k)}: ${v}`,'soft'));
   return a};
- let u;for(const l of L){if(l.unit!==u){u=l.unit;box.append(el('h3',u||''))}box.append(one(l,no.get(l.id)))}
+ let u,k=0;for(const l of L){if(l.unit!==u){u=l.unit;const t=el('h3');t.id='lu-'+(k+1);t.append(badge(k,L.filter(x=>x.unit===u).every(done)),el('span',u||''));k++;box.append(t)}box.append(one(l,no.get(l.id)))}
  if(caps().length)box.append(el('h3','Capstone (optional)'),...caps().map(l=>one(l)));
+ paint();
  if(goTo){const t=$('lp-'+goTo);goTo=null;t?.scrollIntoView()}
 }
 function route(){

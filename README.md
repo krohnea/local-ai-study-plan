@@ -11,7 +11,7 @@ plus an optional radio project at the end.
 | File | What it is |
 |---|---|
 | [STUDY-PLAN.md](STUDY-PLAN.md) | Every lesson in full, readable right here on GitHub |
-| `index.html` | The study plan as a web page: syllabus, sources and teacher guide |
+| `index.html` | The study plan as a web page: a pixel-art game map of the lessons, the syllabus, sources and teacher guide |
 | `lessons.json` | The lessons the page loads. Keep it beside `index.html` |
 | [LICENSE](LICENSE) | The free-to-use terms (CC0 1.0) |
 
