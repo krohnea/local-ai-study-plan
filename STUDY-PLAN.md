@@ -1,6 +1,6 @@
 # Local AI study plan
 
-Every lesson in full, for reading on GitHub. The same content is in `lessons.json`, which the page uses.
+Every lesson and gym (unit test) in full, for reading on GitHub. The same content is in `lessons.json`, which the page uses.
 
 ## Unit 1: The model
 
@@ -128,6 +128,139 @@ Ideas first. Try the examples for real after lesson 2.2.
 **Hands-on test:** Sort five example questions into “fine to ask”, “check the answer” and “don't rely on it”, with a reason for each.
 
 **Counts as learned on:** Windows or Linux
+
+### 1.4 Tokens up close
+
+**Goal:** See exactly how your text is cut into tokens, and use that to explain several odd things models do.
+
+**Time:** 1 to 2 sessions
+
+**Before you start**
+
+Needs 1.1. Nothing to install: it runs in a web browser, so any computer will do. The tokenizer page downloads a small file into the browser tab.
+
+**What's covered**
+
+- Where the pieces come from: joining the letter pairs that turn up together most often, over and over, until there is a fixed list (byte-pair encoding)
+- The list has a fixed size, and each piece has a number. The model only ever receives the numbers
+- Spaces and capitals count: “hello”, “Hello” and “ hello” are three different tokens
+- Common words stay whole, and rare words break up. In Qwen 2.5's list, “Pikachu” is P + ik + achu
+- The same word can be cut in two ways: “strawberry” is str + aw + berry at the start of a text, but one piece after a space
+- Numbers: Qwen 2.5 cuts 1234567 into seven separate digits. Other models group digits
+- Why letter counting, spelling backwards and rhyming are hard: the letters inside a piece aren't shown to the model
+- Why tokens matter to you: speed, context length and memory are all counted in tokens, not words
+- Each model family has its own list, so token counts don't carry over
+
+**Session outline**
+
+1. Build a tiny list by hand: write “low lower lowest new newer newest”, join the most common neighbouring pair, and repeat five times
+2. Cut a word that wasn't in the text, such as “slowest”, using only your own pieces
+3. Open a tokenizer page and choose a Qwen tokenizer. Write down a guess before each try
+4. Try the same word at the start, after a space, in capitals and with a typo
+5. Try a long number, a line of code, an emoji and a sentence in another language. Count the tokens for each
+6. Copy in a page of ordinary English and work out its words per token. Use that to estimate how much text fits in 8,192 tokens
+7. Write one question your model should get wrong because of tokens, and keep it for lesson 2.2
+8. Hands-on test
+
+**New terms**
+
+- tokenizer
+- vocabulary
+- byte-pair encoding
+- token ID
+- context length
+
+**Safety**
+
+- Don't paste private text into a web page, even one that says it runs in your browser
+
+**Hands-on test:** Predict how five new pieces of text will be cut, including a number and a made-up word, then check them in the tokenizer. Explain any you got wrong, and say why a model can miscount the letters in a word it knows well.
+
+**Counts as learned on:** Windows or Linux
+
+### 1.5 Inside the model: attention
+
+**Goal:** Explain how a model works out which earlier words matter when it picks the next one, and why a long conversation costs more.
+
+**Time:** 2 sessions
+
+**Before you start**
+
+Needs 1.4. Nothing to install: the picture of a real small model (GPT-2) runs in a web browser. It may take a minute to load.
+
+**What's covered**
+
+- Each token becomes a long list of numbers that stands for its meaning so far (an embedding). Similar words get similar lists
+- The problem: “bank” means different things beside “river” and “loan”, so words must share information
+- Attention: each token scores every token before it, turns the scores into shares that add up to 100%, and mixes in information by those shares
+- Query, key and value in plain words: what I'm looking for, what I offer, and what I pass on
+- Many heads at once: each can follow a different kind of link, such as grammar or names
+- Many layers: attention, then a processing step, repeated dozens of times, each refining the numbers
+- Only backwards: a token can't see the ones after it, because those haven't been written yet
+- The last step: the final token's numbers become a score for every token in the list, which is the scoring from 1.1
+- What it costs: every new token looks back at all the earlier ones. The engine keeps notes on them in graphics memory (the KV cache), which is what the -c setting in 2.3 limits
+- An attention picture is a clue to what the model used, not proof of why it answered
+
+**Session outline**
+
+1. Read “The trophy didn't fit in the suitcase because it was too big”. Share out 100 points among the earlier words to show what “it” refers to
+2. Change “big” to “small” and share them out again. Say what had to change, and notice which word told you
+3. Do one step with real arithmetic: three words, two numbers each. Multiply to get scores, turn them into shares, and mix
+4. Open Transformer Explainer, type the trophy sentence, and find the row for “it”. Compare it with your points
+5. Switch between heads and find two that look at different things
+6. Move the temperature slider and watch the next-token chances change while the scores stay the same
+7. Count the look-backs for 10, 20 and 40 tokens, and describe the pattern
+8. Draw the whole path from text to next token on one page, from memory
+9. Hands-on test
+
+**New terms**
+
+- attention
+- embedding
+- head
+- layer
+- transformer
+- KV cache
+- temperature
+
+**Hands-on test:** For a new sentence with an unclear “it”, mark which earlier words should get the most attention and say what changes when you swap one word. Then explain in your own words why the model can't look ahead, and why doubling the conversation adds work and memory.
+
+**Counts as learned on:** Windows or Linux
+
+### Tokenfield Gym
+
+**Goal:** Use everything in Unit 1 at once to explain what a model is doing, and why it goes wrong.
+
+**Time:** 1 to 2 sessions
+
+**Before you start**
+
+Opens when 1.1 to 1.5 are learned. Nothing to install. Have paper and a calculator ready. Do it without notes: this one is about ideas, not commands.
+
+**What it draws on**
+
+- Model files and sizes (1.1, 1.2)
+- Limits and how far to trust an answer (1.3)
+- Tokens (1.4)
+- Attention (1.5)
+
+**The challenges**
+
+1. Will it fit? You get a graphics card, a model page you haven't seen, and a long document. Choose a file, estimate the document's tokens, and say whether both fit, with your arithmetic
+2. Strange answers: you get four odd replies from a model. Name the likeliest cause of each. One has two possible causes, so describe a test that would tell them apart
+3. Follow the sentence: take a new sentence from typed text to the next word. Include one attention step worked out with numbers
+4. Find the mistakes: a confident paragraph about how AI works has three errors. Find them and correct them, without marking anything true as false
+5. Teach it back: a friend thinks the model looks up answers in a database and learns from every chat. Put them right in under 200 words, explaining any special term you use
+
+**Scoring and retakes**
+
+- Each challenge is worth 2 points: 2 for a right answer with the reason and no hints, 1 if it took a hint or the reason is incomplete, 0 if it's wrong
+- Win the badge with 8 of 10 points and no zeros
+- Lost? Go over the lessons behind the low scores, then retake those challenges with new material. Your 2-point scores carry over, and there's no limit on tries
+
+**To win:** Score 8 of 10 on five challenges with no zeros. They use material you haven't seen, and most need two or more lessons together.
+
+**Can be won on:** Windows or Linux
 
 ## Unit 2: The engine
 
@@ -407,6 +540,48 @@ llama service stop
 
 **Linux:** Use curl instead of curl.exe and Invoke-RestMethod.
 
+### Gearford Gym
+
+**Goal:** Run, tune and troubleshoot the engine without being told which command or setting to use.
+
+**Time:** 1 to 2 sessions
+
+**Before you start**
+
+Opens when 2.1 to 2.5 are learned. Uses the model you already have, so there's no new download. The engine's built-in help is allowed, and so are your own notes.
+
+**What it draws on**
+
+- Installing and starting the engine (2.1, 2.2)
+- Settings (2.3)
+- Measuring (2.4)
+- The server (2.5)
+- Model size and context from Unit 1
+
+**The challenges**
+
+1. Build to order: the teacher describes how the server should behave, in plain words. Write the start command yourself and prove it does all of it
+2. The bad command: a start command runs but behaves badly. Find the cause from what you observe, and fix it
+3. Predict, then measure: for one change, predict what happens to reading speed, writing speed and graphics memory. Measure, then explain every difference from your prediction
+4. Find the edge: predict the longest conversation setting that still fits on your card, from the file size and what you know about the conversation's notes. Then find it by testing
+5. Leave no trace: show what is running, what is on your disk and how big it is. Stop everything, prove it, and say how you would remove it all
+
+**Safety**
+
+- Keep the server on 127.0.0.1 throughout
+- Settings are changed only in the start command, so nothing needs restoring
+- Close other heavy programs before looking for the memory limit. If the PC slows down badly, stop the engine with Ctrl+C
+
+**Scoring and retakes**
+
+- Each challenge is worth 2 points: 2 for a right answer with the reason and no hints, 1 if it took a hint or the reason is incomplete, 0 if it's wrong
+- Win the badge with 8 of 10 points and no zeros
+- Lost? Go over the lessons behind the low scores, then retake those challenges with new material. Your 2-point scores carry over, and there's no limit on tries
+
+**To win:** Score 8 of 10 on five challenges with no zeros, at your own computer.
+
+**Can be won on:** Windows or Linux
+
 ## Unit 3: The interface
 
 ### 3.1 What an interface really does
@@ -669,6 +844,47 @@ pi --offline --tools read,grep,find,ls
 
 **Counts as learned on:** Windows or Linux
 
+### Prompt Bay Gym
+
+**Goal:** Show that you understand an interface well enough to repair one, extend one and judge one.
+
+**Time:** 2 sessions
+
+**Before you start**
+
+Opens when 3.1 to 3.5 are learned. Back up your tiny CLI and your settings first. Your notes are allowed.
+
+**What it draws on**
+
+- Messages and history (3.1)
+- The tiny CLI (3.2)
+- Examining a program (3.3)
+- Permissions (3.4)
+- Your own changes and backups (3.5)
+
+**The challenges**
+
+1. Repair the conversation: you get a raw message history that led to a wrong answer. Find the line to blame, fix it by hand, and show the answer change
+2. Extend the tiny CLI: add a small ability the teacher names, such as forgetting all but the last few messages. Say first which lines will change and what the side effect will be
+3. Judge a stranger: read a small program you haven't seen. Say what it can touch, what it sends out and whether you'd run it, pointing to the lines that show it
+4. Test the brakes: predict which of six requests your CLI can carry out with its present permissions, then try them in the practice folder. Explain any you got wrong
+5. Put it all back: restore everything from your backup and prove it matches the original
+
+**Safety**
+
+- Judge a stranger is reading only. Don't install or run that program
+- Use made-up files, never your own documents
+
+**Scoring and retakes**
+
+- Each challenge is worth 2 points: 2 for a right answer with the reason and no hints, 1 if it took a hint or the reason is incomplete, 0 if it's wrong
+- Win the badge with 8 of 10 points and no zeros
+- Lost? Go over the lessons behind the low scores, then retake those challenges with new material. Your 2-point scores carry over, and there's no limit on tries
+
+**To win:** Score 8 of 10 on five challenges with no zeros, in your practice folder.
+
+**Can be won on:** Windows or Linux
+
 ## Unit 4: All three together
 
 ### 4.1 Follow one message through
@@ -863,6 +1079,47 @@ llama cli --cache-list
 **Hands-on test:** Show a scored table for two models on your questions, and defend your pick.
 
 **Counts as learned on:** Windows or Linux
+
+### Threeways Gym
+
+**Goal:** Treat the model, engine and interface as one system: find faults in it, test claims about it and choose the right setup for a job.
+
+**Time:** 2 sessions
+
+**Before you start**
+
+Opens when 4.1 to 4.4 are learned. Your measurements from Unit 4 are allowed, and you'll need them.
+
+**What it draws on**
+
+- Following a message (4.1)
+- Privacy (4.2)
+- Two systems (4.3)
+- Fair comparisons (4.4)
+- Settings and permissions from Units 2 and 3
+
+**The challenges**
+
+1. Double trouble: the teacher sets up two faults in different parts. Find both, and say which test ruled out each healthy part
+2. Is it private? Someone says your setup sends chats online. Design a test, run it, and say what it proves and what it can't
+3. The unfair contest: you get a comparison of two models with hidden flaws. Find what makes it unfair, then rerun it properly on three questions
+4. The right setup: for a job you haven't done before, choose the model, settings, permissions and system. Defend each choice with one of your own measurements
+5. Turn ten: from memory, draw what happens when you send the tenth message of a conversation. Show what each part holds, what is sent again, and what is still there after you close everything
+
+**Safety**
+
+- Faults go only into copies or start commands, and the teacher says how to undo each one
+- Agree before disconnecting the network, and reconnect afterwards
+
+**Scoring and retakes**
+
+- Each challenge is worth 2 points: 2 for a right answer with the reason and no hints, 1 if it took a hint or the reason is incomplete, 0 if it's wrong
+- Win the badge with 8 of 10 points and no zeros
+- Lost? Go over the lessons behind the low scores, then retake those challenges with new material. Your 2-point scores carry over, and there's no limit on tries
+
+**To win:** Score 8 of 10 on five challenges with no zeros, including two faults at the same time.
+
+**Can be won on:** Windows or Linux
 
 ## Unit 5: Your AI plays Pokémon
 
@@ -1162,6 +1419,47 @@ Needs the table from 5.5.
 
 **Counts as learned on:** Windows or Linux
 
+### Buttonbury Gym
+
+**Goal:** Give your AI a new goal in the game, find out why it fails, and prove whether your fix worked.
+
+**Time:** 2 to 3 sessions
+
+**Before you start**
+
+Opens when 5.1 to 5.6 are learned. Save a fresh starting point first. Uses the tiny harness unless you choose the fuller one.
+
+**What it draws on**
+
+- Asking for an action (5.1)
+- Controlling the game (5.2)
+- The harness (5.3, 5.4)
+- Scoring (5.5)
+- Improving (5.6)
+
+**The challenges**
+
+1. New goal: the teacher names a small goal you haven't tried. Change the instructions, the success check and the turn limit to suit, and show one complete run
+2. Who's to blame? Read a log you haven't seen. For three bad moves, say whether the model, the harness or the game's timing caused it, with your evidence
+3. One change: fix the most common failure. Say what you expect, then run 10 tries before, 10 after and 10 with random presses
+4. Judge the claim: “8 of 10 beats 5 of 10, so this version is better.” Say what those numbers do and don't show, and what you would run next
+5. Bad input: feed the harness a button that doesn't exist, an empty reply, and game text that tells the AI to do something else. Show what happens each time, and close any gap
+
+**Safety**
+
+- Work on a copy of the saved game, and keep the original
+- The harness only presses emulator buttons, always with a turn limit
+
+**Scoring and retakes**
+
+- Each challenge is worth 2 points: 2 for a right answer with the reason and no hints, 1 if it took a hint or the reason is incomplete, 0 if it's wrong
+- Win the badge with 8 of 10 points and no zeros
+- Lost? Go over the lessons behind the low scores, then retake those challenges with new material. Your 2-point scores carry over, and there's no limit on tries
+
+**To win:** Score 8 of 10 on five challenges with no zeros, on a small goal you haven't tried before.
+
+**Can be won on:** Windows or Linux
+
 ## Unit 6: Train your own
 
 ### 6.1 Two ways to train an AI
@@ -1176,8 +1474,8 @@ No graphics card or game needed. The teacher writes a tiny maze game with a play
 
 **What's covered**
 
-- From zero: the weights start random, and the player learns by getting points (reinforcement learning). Lesson 6.3
-- Fine-tuning: the weights already know language, and examples nudge them. Lessons 6.4 and 6.5
+- From zero: the weights start random, and the player learns by getting points (reinforcement learning). Lesson 6.4
+- Fine-tuning: the weights already know language, and examples nudge them. Lessons 6.5 and 6.6
 - Exploring versus repeating what already works
 - A policy: the thing being trained, which turns what it sees into a choice
 - Loopholes: it learns what you reward, not what you meant
@@ -1190,7 +1488,7 @@ No graphics card or game needed. The teacher writes a tiny maze game with a play
 3. Print its numbers before and after. These are weights you made
 4. Reward the wrong thing on purpose, and watch the loophole
 5. Compare its size with your chat model's 9 billion weights
-6. Predict what each kind of training will be better at. You check this in 6.6
+6. Predict what each kind of training will be better at. You check this in 6.7
 7. Hands-on test
 
 **New terms**
@@ -1205,7 +1503,57 @@ No graphics card or game needed. The teacher writes a tiny maze game with a play
 
 **Counts as learned on:** Windows or Linux
 
-### 6.2 Setting up a training run
+### 6.2 Train a tiny one by hand
+
+**Goal:** Make your own weights on paper, watch them change as you add examples, and measure whether the guesses got better.
+
+**Time:** 1 to 2 sessions
+
+**Before you start**
+
+Needs 1.4, 1.5 and 6.1. Paper and a die are enough, or a blank spreadsheet. The last step is a short program, which needs Python.
+
+**What's covered**
+
+- The smallest language model there is: for each word, count which word follows it (a bigram model)
+- Counts become chances: divide each count by its row's total. Those chances are your weights
+- Writing with it: start at a word, roll for the next, repeat. This is the same loop as 1.1
+- Scoring it: how surprised it was by the word that really came next. Lower is better (loss)
+- Training text versus test text: doing well on sentences it has already seen proves little (memorizing)
+- Zeros: a pair it never saw gets no chance at all, and how adding a little to every count fixes that
+- Why it stays weak: it sees only one word back. Attention is what removes that limit
+- How real training differs: it starts from random numbers, and nudges millions of weights a little after each guess instead of counting
+
+**Session outline**
+
+1. Write five short sentences about one subject, using the same words often. Keep a sixth aside as the test
+2. Fill in the table of what follows what, and turn one row into chances
+3. Write three sentences by rolling a die. Note where they go wrong
+4. Score the sixth sentence: write the chance your model gave each real next word
+5. Add five more sentences, update the table, and score the sixth again. Put before and after side by side
+6. Add one strange sentence ten times and watch it take over. This is what bad or repeated examples do in 6.5
+7. Now learn by nudging instead: start a row with equal chances, move 10% toward the right answer each time, and compare it with the counted row
+8. Read a short Python version together, run it on a longer text of your own, and check one row by hand
+9. Hands-on test
+
+**New terms**
+
+- bigram
+- probability
+- loss
+- training set and test set
+- overfitting
+- learning rate
+
+**Safety**
+
+- Use text you wrote or that is free to use, with nothing private in it
+
+**Hands-on test:** Given two new sentences, update your table and predict which next-word chances go up and which go down before working them out. Then name what the weights are in your model, and two things real training does differently.
+
+**Counts as learned on:** Windows or Linux
+
+### 6.3 Setting up a training run
 
 **Goal:** Get the training tools running on your graphics card, and measure how fast your PC can practise.
 
@@ -1265,7 +1613,7 @@ nvidia-smi
 
 **Linux:** On systems with a read-only base, run this in a container.
 
-### 6.3 From zero: your own Pokémon player
+### 6.4 From zero: your own Pokémon player
 
 **Goal:** Train a small AI to reach the Unit 5 goal, and understand every point you give it.
 
@@ -1310,7 +1658,7 @@ Same goal, same starting point and same press limit as 5.5.
 
 **Counts as learned on:** Windows or Linux
 
-### 6.4 Collecting good examples
+### 6.5 Collecting good examples
 
 **Goal:** Build a small, checked set of game moves for a chat model to learn from.
 
@@ -1362,7 +1710,7 @@ llama service stop
 
 **Counts as learned on:** Windows or Linux
 
-### 6.5 Fine-tuning a small chat model
+### 6.6 Fine-tuning a small chat model
 
 **Goal:** Nudge an existing chat model's weights with your examples, and run the result in your own engine.
 
@@ -1370,7 +1718,7 @@ llama service stop
 
 **Before you start**
 
-Needs the examples and the “before” score from 6.4. Several more gigabytes to download, so agree first. Check Unsloth's install page that day.
+Needs the examples and the “before” score from 6.5. Several more gigabytes to download, so agree first. Check Unsloth's install page that day.
 
 **What's covered**
 
@@ -1427,7 +1775,7 @@ llama serve -m <your-file>.gguf -c 8192 --alias tuned
 
 **Linux:** The install steps differ slightly, so follow the Linux ones on Unsloth's page.
 
-### 6.6 From zero versus fine-tuned
+### 6.7 From zero versus fine-tuned
 
 **Goal:** Compare both kinds of training fairly, and explain from your own results how they differ.
 
@@ -1435,7 +1783,7 @@ llama serve -m <your-file>.gguf -c 8192 --alias tuned
 
 **Before you start**
 
-Needs the scores from 5.5 and 5.6, the trained player from 6.3 and both 2B scores from 6.4 and 6.5.
+Needs the scores from 5.5 and 5.6, the trained player from 6.4 and both 2B scores from 6.5 and 6.6.
 
 **What's covered**
 
@@ -1467,6 +1815,48 @@ Needs the scores from 5.5 and 5.6, the trained player from 6.3 and both 2B score
 **Hands-on test:** Present one table and a one-page conclusion: what each kind of training is good for, what it costs, and what it could never do.
 
 **Counts as learned on:** Windows or Linux
+
+### Mount Repeat Gym
+
+**Goal:** Plan, read and judge a training run, and say which kind of training suits a job.
+
+**Time:** 2 to 3 sessions, plus unattended running time
+
+**Before you start**
+
+Opens when 6.1 to 6.7 are learned. Keep both trained players and their scores. No new training is needed.
+
+**What it draws on**
+
+- Two kinds of training (6.1)
+- Changing weights by hand (6.2)
+- Runs and rewards (6.3, 6.4)
+- Examples and fine-tuning (6.5, 6.6)
+- Comparing (6.7)
+- Fair scoring from Unit 5
+
+**The challenges**
+
+1. The loophole: you get a reward for a new goal. Predict how a player would cheat it, rewrite it, and look for a loophole in your own version
+2. Read the charts: three training runs, no labels. Say which is learning, which is memorizing and which is broken, and what you would do next with each
+3. One step by hand: work out one weight update with new numbers. Then say what would happen with a step ten times bigger
+4. The training plan: for a new job, choose from zero, fine-tuning or neither. Set out the examples or reward, the test kept aside, the score to beat, the cost and when you would stop
+5. The unseen spot: predict the scores for random presses, your from-zero player and your fine-tuned model. Run 20 tries each from a new starting spot, then explain the biggest miss in your predictions
+
+**Safety**
+
+- Say how long the runs will take and how to stop them before starting
+- Keep the trained players as they are, and write results to new files
+
+**Scoring and retakes**
+
+- Each challenge is worth 2 points: 2 for a right answer with the reason and no hints, 1 if it took a hint or the reason is incomplete, 0 if it's wrong
+- Win the badge with 8 of 10 points and no zeros
+- Lost? Go over the lessons behind the low scores, then retake those challenges with new material. Your 2-point scores carry over, and there's no limit on tries
+
+**To win:** Score 8 of 10 on five challenges with no zeros, ending with your own players in a starting spot none of them has seen.
+
+**Can be won on:** Windows or Linux
 
 ## Capstone (optional)
 
