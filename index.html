@@ -6,12 +6,12 @@
   suggestions and config live in the page's database; the systems (columns) come from
   config/main.machines. lessons.json beside this page holds the same lessons, and is shown
   when the database can't be read, for example when you aren't signed in.
-  The console at the top only reads progress. Each finished unit earns a badge, and Tok the
-  pixel llama hatches and grows with the badges. All art is original.
+  The console at the top only reads progress. Each unit ends at a gym, whose test earns a
+  badge, and Tok the pixel llama hatches and grows with the badges. All art is original.
 -->
 <html lang="en"><head><meta charset="utf-8">
 <title>Local AI study plan (template)</title>
-<meta name="claude:search" content="A blank, shareable template: a syllabus and progress tracker for learning how AI works by running a small open-weight model at home: the model, the engine, the interface, all three together, then having it play a Pokémon game and training two kinds of small AI to compare. Six units plus an optional radio capstone, a status column per system, a prompt for making your own copy, and a second view with each lesson's outline, commands, terms and safety notes. Bubblegum-pink header with a pale blue handheld console: its buttons browse the lessons while Tok, a pixel llama that hatches from an egg and grows as units are finished, walks a top-down game map with a town for each unit and a stop for each lesson. One badge per unit, and a diagram of the parts. Also: curriculum, course, study tracker, learning dashboard.">
+<meta name="claude:search" content="A blank, shareable template: a syllabus and progress tracker for learning how AI works by running a small open-weight model at home: the model, the engine, the interface, all three together, then having it play a Pokémon game and training two kinds of small AI to compare. Six units plus an optional radio capstone, a status column per system, a prompt for making your own copy, and a second view with each lesson's outline, commands, terms and safety notes. Bubblegum-pink header with a pale blue handheld console: its buttons browse the lessons while Tok, a pixel llama that hatches from an egg and grows with each gym badge, walks a top-down game map with a town for each unit, a stop for each lesson and a gym holding each unit test. One badge per unit, and a diagram of the parts. Also: curriculum, course, study tracker, learning dashboard.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Pixelify+Sans:wght@500;600&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen&text=0123456789&display=swap">
@@ -43,7 +43,7 @@ nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}nav a{display:inline-fle
 .head{position:sticky;top:0;background:var(--bg);z-index:1;font-size:14px;font-weight:700;padding-block:10px;border-bottom:2px solid var(--ink)}
 .head span+span{text-align:center;overflow-wrap:anywhere;line-height:1.2}.row b{text-align:center;font-size:21px;line-height:1;color:var(--soft)}.row b.passed{color:var(--ok)}.row b.in_progress{color:var(--hot)}
 .half,.row b.in_progress::before{content:"";display:inline-block;width:15px;height:15px;border:2px solid var(--hot);border-radius:50%;background:linear-gradient(90deg,var(--hot) 50%,transparent 50%);vertical-align:-2px}
-details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding-block:11px;list-style:none;min-height:44px}
+details{border-bottom:1px solid var(--line)}summary small{display:block;font-size:14px;color:var(--soft)}details.gym summary{font-weight:700;background:color-mix(in srgb,var(--c) 18%,var(--bg));margin-inline:-18px;padding-inline:18px}summary{cursor:pointer;padding-block:11px;list-style:none;min-height:44px}
 summary::-webkit-details-marker{display:none}summary:hover{background:var(--band)}
 .more{padding:2px 0 18px;max-width:75ch}.more p{margin:6px 0}.more button{margin-top:6px}
 dl{margin:8px 0;display:grid;grid-template-columns:110px minmax(0,1fr);gap:6px 12px}dt{font-weight:700}dd{margin:0;overflow-wrap:anywhere}
@@ -64,7 +64,7 @@ header :focus-visible{outline-color:var(--topink)}
 #place{position:absolute;left:7px;top:7px;margin:0;padding:3px 9px 4px;background:#fffbe9;color:#06222e;border:3px solid #06222e;border-radius:7px;font:500 15px/1.1 "Pixelify Sans","Trebuchet MS",system-ui,sans-serif}#place:empty{display:none}
 .say{border-top:4px solid #06222e;padding:9px 12px 10px;min-height:128px;font:500 18px/1.2 Silkscreen,"Pixelify Sans","Trebuchet MS",system-ui,sans-serif}
 .say p{margin:0;font-size:inherit}.say .bar{display:flex;justify-content:space-between;gap:10px;color:#a3003f}#s-sel{margin-top:5px;font-size:20px;min-height:48px}
-.pips{display:flex;gap:5px;margin-top:7px}.pips i{width:13px;height:13px;border:2px solid #06222e;background:#fff}.pips i.on{background:var(--gold)}.pips i.cur{box-shadow:0 0 0 2px #fffbe9,0 0 0 4px #e0004f}
+.pips{display:flex;gap:5px;margin-top:7px}.pips i{width:13px;height:13px;border:2px solid #06222e;background:#fff}.pips i.on{background:var(--gold)}.pips i.gym{rotate:45deg;scale:.9;margin-left:4px}.pips i.cur{box-shadow:0 0 0 2px #fffbe9,0 0 0 4px #e0004f}
 .pad{display:grid;grid-template-columns:repeat(3,42px);grid-template-rows:repeat(3,42px);filter:drop-shadow(0 4px 0 #0000003d)}
 .dev button{min-height:0;padding:0;border:0;line-height:1;cursor:pointer}
 .pad button,.pad span{background:#06222e;color:#bfe8f6;font-size:15px;border-radius:0}.pad button:hover{background:#1c4a5c}.pad button:active{background:#e0004f}
@@ -72,7 +72,7 @@ header :focus-visible{outline-color:var(--topink)}
 .ab{display:grid;gap:12px;justify-items:center;text-align:center;font-size:14px;font-weight:700;line-height:1.1}.ab div{display:grid;gap:7px;justify-items:center}
 .ab button{width:58px;height:58px;border-radius:50%;background:#e0004f;color:#fff;font:600 27px Silkscreen,"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;box-shadow:0 5px 0 #7a002b}.ab button:hover{background:#f5206c}.ab button:active{translate:0 4px;box-shadow:0 1px 0 #7a002b}.ab .b{background:#06222e;box-shadow:0 5px 0 #00000059}.ab .b:hover{background:#1c4a5c}
 .dev :focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 7px #06222e;z-index:1}
-/* Badges: one per unit, coloured in when every lesson in it is learned */
+/* Badges: one per unit, coloured in when its gym is won and every lesson in it is learned */
 #badges{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:34px}
 #badges a{display:grid;justify-items:center;align-content:start;gap:3px;color:inherit;text-decoration:none;text-align:center;font-weight:700;line-height:1.2;padding:8px 4px;border-radius:12px}#badges a:hover{background:#ffffff38}#badges small{font-size:14px;font-weight:400}
 .badge{display:grid;place-items:center;flex:none;width:60px;height:60px;background:light-dark(#fff,#06222e);color:light-dark(#06222e,#e6f5fa);border:4px dashed;border-radius:18px;rotate:45deg;scale:.82}
@@ -89,7 +89,7 @@ header :focus-visible{outline-color:var(--topink)}
 @media(max-width:1060px){.top{grid-template-columns:minmax(0,1fr)}.dev{max-width:640px}}
 @media(max-width:860px){.path,.pc{grid-template-columns:1fr;gap:30px}.ends{grid-template-columns:1fr 1fr}.box::after{content:"⇅";right:auto;left:50%;top:auto;bottom:-27px;translate:-50% 0}}
 @media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) repeat(var(--n,2),62px)}.head{font-size:13px}dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:8px}}
-@media(max-width:700px){#badges{grid-template-columns:repeat(3,minmax(0,1fr))}.cap{grid-template-columns:50px minmax(0,1fr);gap:0 12px;padding-inline:10px}.cap .badge{width:50px;height:50px;grid-row:1/3}.cap .badge canvas{width:24px;height:24px}.cap h3{font-size:24px}.mod>div+div{padding-inline:10px}.head{padding-inline:14px}
+@media(max-width:700px){#badges{grid-template-columns:repeat(3,minmax(0,1fr))}.cap{grid-template-columns:50px minmax(0,1fr);gap:0 12px;padding-inline:10px}.cap .badge{width:50px;height:50px;grid-row:1/3}.cap .badge canvas{width:24px;height:24px}.cap h3{font-size:24px}.mod>div+div{padding-inline:10px}details.gym summary{margin-inline:-10px;padding-inline:10px}.head{padding-inline:14px}
 .dev{grid-template-columns:126px minmax(0,1fr);border-radius:34px 34px 54px 54px;padding:16px 16px 24px}.scr{grid-column:1/-1;grid-row:1}.ab{grid-template-columns:auto auto;justify-content:end;gap:14px}.ab .b{order:-1}.ab div:last-child{order:-1;margin-top:22px}}
 </style></head><body>
 <header class="band"><div class="top"><div><h1>Local AI study plan</h1>
@@ -97,7 +97,7 @@ header :focus-visible{outline-color:var(--topink)}
 <nav aria-label="Views"><a href="#syllabus">Syllabus</a><a href="#lesson-plans">Lesson plans</a></nav></div>
 <div class="dev" id="dev" role="group" aria-label="Lesson browser">
 <div class="pad"><button type="button" class="up" data-k="ArrowUp" aria-label="Previous unit">▲</button><button type="button" class="left" data-k="ArrowLeft" aria-label="Previous lesson">◀</button><span></span><button type="button" class="right" data-k="ArrowRight" aria-label="Next lesson">▶</button><button type="button" class="down" data-k="ArrowDown" aria-label="Next unit">▼</button></div>
-<div class="scr"><canvas id="world" width="480" height="288" role="img" aria-label="A top-down game map with a town for each unit and a stop for each lesson. Tok, a pixel llama, stands at the chosen lesson."></canvas><p id="place"></p>
+<div class="scr"><canvas id="world" width="480" height="288" role="img" aria-label="A top-down game map with a town for each unit and a stop for each lesson and a gym for each unit test. Tok, a pixel llama, stands at the chosen stop."></canvas><p id="place"></p>
 <div class="say"><p class="bar"><span id="s-unit">One moment…</span><span id="s-count"></span></p><p id="s-sel" aria-live="polite"></p><div class="pips" id="s-pips"></div></div></div>
 <div class="ab"><div><button type="button" data-k="a" aria-label="Open this lesson">A</button><span>Open</span></div><div><button type="button" class="b" data-k="b" aria-label="Go to the next lesson to learn">B</button><span>Next up</span></div></div></div></div>
 <div id="badges"></div></header>
@@ -125,7 +125,8 @@ header :focus-visible{outline-color:var(--topink)}
 </div></section>
 <section class="band"><h2>Syllabus</h2>
 <p class="soft">✓ passed &nbsp; <i class="half"></i> in progress &nbsp; ○ not started &nbsp; – not needed. Open a lesson for its goal, test and notes. Unit 4 joins the three parts together.</p>
-<p class="soft">The console above shows the course as a map. Each unit is a town, and the round stops beside it are its lessons, which color in as you learn them. Left and right walk Tok from lesson to lesson, through a cave to the next town when the road ends. Up and down take the main road to another town. You can also select a stop on the screen. A opens the lesson, and B returns to your next lesson. Learn every lesson in a unit to earn its badge. Tok hatches with the first one and grows with the rest.</p>
+<p class="soft">The console above shows the course as a map. Each unit is a town, and the round stops beside it are its lessons, which color in as you learn them. Left and right walk Tok from lesson to lesson, through a cave to the next town when the road ends. Up and down take the main road to another town. You can also select a stop on the screen. A opens the lesson, and B returns to your next one.</p>
+<p class="soft">Each road ends at a gym. Its doors open once you've learned every lesson in the unit. Inside is the unit test: a set of challenges that mix the lessons together. Win it to earn the unit's badge. If you lose, study up and try again as often as you like. Tok hatches with the first badge and grows with the rest. If lessons are added to a finished unit, learn them to get its badge back. You won't have to win the gym again.</p>
 <div class="row head" id="head"><span>Lesson</span></div>
 <div id="plan"></div></section>
 <section class="band tint"><h2>Capstone</h2>
@@ -137,6 +138,8 @@ header :focus-visible{outline-color:var(--topink)}
 <li>First pick: Qwen3.5-9B. Apache 2.0 licence, supports tool use (needed in Unit 5), and thinks before answering unless you turn that off. <a href="https://huggingface.co/Qwen/Qwen3.5-9B">Model card</a></li>
 <li>The Q4_K_M file is 6.17 GB. Smaller fallbacks: Q4_K_S 5.86 GB, IQ4_XS 5.50 GB. On an 8 GB card the conversation and Windows share what's left, so we measure it. <a href="https://huggingface.co/bartowski/Qwen_Qwen3.5-9B-GGUF">Files</a></li>
 <li>Two December 2026 roundups still list it for 8 GB cards. The newer Qwen 3.6 and 3.8 models start at 27B, too big for this card alone. <a href="https://gpuwerk.com/blog/best-small-language-models/">Small models</a>, <a href="https://atomic.chat/blog/guides/best-local-llm-8gb">8 GB models</a></li>
+<li>For 1.4: the <a href="https://huggingface.co/spaces/Xenova/the-tokenizer-playground">Tokenizer Playground</a> shows how different models cut up text. The splits quoted in that lesson come from running Qwen 2.5's tokenizer. Qwen3.5 cuts the ones we compared the same way.</li>
+<li>For 1.5: <a href="https://github.com/poloclub/transformer-explainer">Transformer Explainer</a> shows attention inside GPT-2, a small older model, working in your browser.</li>
 <li>For the comparison in 4.4: Gemma 4 E4B, about 5 GB, also Apache 2.0.</li></ul>
 <h3>The engine</h3><ul>
 <li>llama.cpp: free and open source. On Windows it installs with <code>winget install llama.cpp</code>; on Linux, Homebrew is one option. <a href="https://github.com/ggml-org/llama.cpp/blob/master/docs/install.md">Install page</a></li>
@@ -169,7 +172,7 @@ header :focus-visible{outline-color:var(--topink)}
 <h3>Not checked yet</h3><ul>
 <li>Command names and options were checked against llama.cpp itself on Linux, without a model, and against the docs. The Windows commands haven't been run.</li>
 <li>Whether the Windows and Linux packages use the graphics card as installed. Lessons 2.1 and 4.3 check that first.</li>
-<li>How long training takes on an 8 GB card. Lesson 6.2 measures it.</li>
+<li>How long training takes on an 8 GB card. Lesson 6.3 measures it.</li>
 <li>The training tools, AetherLink and the Linux board steps come from their docs or code. None of them has been run for this plan.</li></ul>
 </div></section>
 <section class="band tint" id="connect"><h2>Connect a teacher</h2>
@@ -191,6 +194,15 @@ header :focus-visible{outline-color:var(--topink)}
 <li>Follow the lesson's plan and improve it. Check commands against current docs first, since most haven't been run for this plan.</li>
 <li>Finish with the hands-on test. Record <code>passed</code> only after the student passes it.</li>
 <li>Show the student the <code>progress</code> and <code>log</code> entries you would write, and save them once approved.</li></ol>
+<h3>Gyms (unit tests)</h3><ul>
+<li>Each unit ends with a gym, stored as a lesson with <code>gym: true</code>. Offer it once every lesson in the unit is passed, not before. Winning it earns the unit's badge.</li>
+<li>Before you start, read the gym's <code>plan</code> and the <code>notes</code> on the student's progress in that unit. Write fresh material for every challenge, with your own answer and what each score needs. Don't reuse questions, files or examples from the lessons or an earlier try.</li>
+<li>Make it a real challenge. Most questions should need two or more lessons together, and the student should have to explain or decide, not repeat a definition. Check your own facts and sums first.</li>
+<li>Give one challenge at a time and wait for the answer. Say whether notes are allowed. Ask for the reasoning before you react, and don't hint unless asked. A hint limits that challenge to 1 point.</li>
+<li>Score each challenge 2, 1 or 0 as the gym's grading says, and give the reason. Don't round up to be kind. If your question was unclear or wrong, say so and replace it.</li>
+<li>A win is 8 of 10 points with no zeros. Propose <code>passed</code> for the gym, with the scores in <code>notes</code>.</li>
+<li>After a loss, name the lessons behind the low scores and go over them. Propose <code>in_progress</code>, with the scores in <code>notes</code>. A retake covers only the challenges that scored below 2, with new material. There is no limit on tries, and lessons already passed stay passed.</li>
+<li>As with any progress, save it only after the student approves the entry.</li></ul>
 <h3>How to teach</h3><ul>
 <li>Plain language, short sections. Explain each new term the first time.</li>
 <li>The student types the commands. Give one small step: the full command, what it does and what to expect. Then wait for the result.</li>
@@ -210,7 +222,7 @@ header :focus-visible{outline-color:var(--topink)}
 <li>Clean up test files, and say what is left running and how to stop it.</li></ul>
 <h3>Database</h3><ul>
 <li><code>config/main</code>: url, machines (id, name, kind, role), planReview (machine id: date its teacher reviewed the lesson plans).</li>
-<li><code>lessons/{id}</code>: order, unit, title, goal, test, main (machine ids or kinds), notes (by machine id or kind), and <code>plan</code>: sessions, before, covers, steps, commands, terms, safety, by, date. The page numbers lessons by unit and order, so use those numbers with the student. The capstone has <code>capstone: true</code> and no unit.</li>
+<li><code>lessons/{id}</code>: order, unit, title, goal, test, main (machine ids or kinds), notes (by machine id or kind), and <code>plan</code>: sessions, before, covers, steps, commands, terms, safety, by, date. The page numbers lessons by unit and order, so use those numbers with the student. The capstone has <code>capstone: true</code> and no unit. A gym (<code>gym-1</code> to <code>gym-6</code>) has <code>gym: true</code>, its challenges in <code>plan.steps</code> and its scoring in <code>plan.grading</code>. It has no number, and must come last in its unit's order.</li>
 <li><code>progress/{lessonId}__{machineId}</code>: lesson, os (machine id), status (<code>not_started</code>, <code>in_progress</code>, <code>passed</code>, <code>not_needed</code>), date, notes. Write only your own system's.</li>
 <li><code>log/{YYYY-MM-DD}-{machineId}-{n}</code>: date, os, lesson, practiced, passed, trouble, next. Add new entries; don't rewrite old ones.</li>
 <li><code>suggestions/{YYYY-MM-DD}-{machineId}-{n}</code>: date, os, text, status (<code>open</code>, <code>accepted</code>, <code>declined</code>).</li>
@@ -241,7 +253,11 @@ const mainOf=l=>l.main?.length?l.main:['windows'];
 const done=l=>D.machines.some(m=>mainOf(l).some(x=>x===m.id||x===m.kind)&&st(l.id,m.id)==='passed');
 const unitNo=l=>+(/\d+/.exec(l.unit||'')?.[0])||0;
 // Lesson numbers such as 2.3 come from the unit and the order within it.
-function nums(L){const r=new Map(),k={};for(const l of L){const u=unitNo(l);k[u]=(k[u]||0)+1;r.set(l.id,`${u}.${k[u]}`)}return r}
+function nums(L){const r=new Map(),k={};for(const l of L){if(l.gym)continue;const u=unitNo(l);k[u]=(k[u]||0)+1;r.set(l.id,`${u}.${k[u]}`)}return r}
+/* A gym is the unit test at the end of a unit. It has no number and isn't counted as a lesson. */
+const isL=l=>!l.gym,full=(l,no)=>(l.gym||!no.get(l.id)?'':no.get(l.id)+' ')+(l.title||l.id);
+const left=U=>U.filter(l=>isL(l)&&!done(l)).length;
+const gymSays=(l,U)=>{const n=left(U);return done(l)?'Badge won':n?`Unit test. Opens after ${n} more lesson${n>1?'s':''}`:'Unit test. Open now'};
 const units=()=>D.lessons.filter(l=>!l.capstone),caps=()=>D.lessons.filter(l=>l.capstone);
 /* Pixel art, all original. One 12 by 12 picture per unit in order, then the radio for the capstone */
 const ART=['.########...|.#.....###..|.#.....#.#..|.#.#.#.####.|.#........#.|.#.##.#.#.#.|.#........#.|.#.#.##.#.#.|.#........#.|.#.#.#.##.#.|.#........#.|.##########.',
@@ -270,14 +286,16 @@ document.querySelectorAll('canvas[data-i]').forEach(c=>icon(c.dataset.i,c));
 const badge=(i,won)=>{const s=el('span',null,'badge'+(won?' won':''));s.style.setProperty('--c',HUE[i%6]);s.append(icon(i+1));return s};
 let at='',G=[],NO=new Map(),gu=0,gl=0,moved=false,beat=0,raf=0;
 const still=matchMedia('(prefers-reduced-motion:reduce)'),mqDark=matchMedia('(prefers-color-scheme:dark)');
+/* A badge needs the unit's gym won and all its lessons learned (g.L holds both), so adding a lesson to
+   a finished unit takes its badge back until that lesson is learned. A unit with no gym needs only its lessons. */
 const won=g=>g.L.every(done),wins=()=>G.filter(won).length;
 /* The map, in 16-pixel tiles. Every unit takes five rows: a town on the left and its road in the
-   third row, heading right. The main road runs down column 2 and joins the towns. */
-const T=16,COLS=20,UH=5,ROAD=2,VW=160,VH=96;
+   third row, heading right, with its gym at the last stop. The main road runs down column 2 and joins the towns. */
+const T=16,COLS=22,UH=5,ROAD=2,VW=160,VH=96;
 const PLACE=['Tokenfield','Gearford','Prompt Bay','Threeways','Buttonbury','Mount Repeat'];
 const LAND=[['#9be08a','#74c869','#3f9a55'],['#e3d27c','#c7b257','#8f9a3f'],['#f6e3a6','#e2c77c','#4ba36b'],['#7fce8c','#5bb06c','#2c7f50'],['#b9e37f','#93c957','#4f9e4a'],['#eef6fb','#c9dfec','#6fa3b5']];
 const stop=(i,j)=>({x:(5+2*j)*T,y:(i*UH+2)*T});
-const lens=()=>G.length?G.map(g=>g.L.length):[3,5,5,4,6,6];
+const lens=()=>G.length?G.map(g=>g.L.length):[6,6,6,5,7,8];
 let map=null,key='',tok=null,way=[],face='down',pace=1,fade=0,last=0;
 /* Draws the whole map once, and again only when the theme or progress changes */
 function chart(night){
@@ -295,6 +313,12 @@ function chart(night){
   b('#ffffff66',x+8,y+2,32,1);b('#00000030',x+1,y+11,46,2);b(K,x+17,y,14,14);b('#fffbe9',x+18,y+1,12,12);draw(c,ART[i]||ART[0],x+18,y+1,K);
   b(K,x+19,y+18,10,14);b('#c46a3d',x+20,y+19,8,12);b(INK.y,x+26,y+25,1,2);for(const q of[7,33]){b(K,x+q,y+18,8,8);b(night?'#ffe27a':'#a5e3f5',x+q+1,y+19,6,6);b(K,x+q+3,y+19,1,6)}
   if(w){b(K,x+41,y-1,1,14);b(INK.y,x+34,y-1,7,5)}};
+ /* The gym: shut and barred until the unit's lessons are learned, then lit, then flying the unit's flag */
+ const gym=(x,y,i,state)=>{b('#00000026',x+2,y+29,31,3);b(K,x,y+10,32,20);b('#fbeee0',x+1,y+11,30,18);for(const q of[2,8,21,27]){b('#cdb9c4',x+q,y+12,3,17);b('#fff',x+q,y+12,1,17)}
+  for(let k=0;k<9;k++){const s=Math.max(0,8-k)*1.6|0;b(K,x-1+s,y+2+k,34-2*s,1);if(k)b(HUE[i%6],x+s,y+2+k,32-2*s,1)}b(K,x-1,y+10,34,2);
+  disc(K,x+16,y+8,4);disc(state>1?INK.y:'#fffbe9',x+16,y+8,2);b(K,x+11,y+16,10,14);b(state?'#ffe27a':'#7d6f88',x+12,y+17,8,13);
+  if(!state){b(K,x+12,y+20,8,1);b(K,x+12,y+25,8,1);b(INK.y,x+14,y+21,4,4);b(K,x+15,y+22,2,2)}else{b('#fff6c9',x+14,y+19,4,11)}
+  if(state>1){b(K,x+30,y-2,1,13);b('#e0004f',x+24,y-2,6,5)}};
  N.forEach((n,i)=>{const[g,g2,leaf]=LAND[i%6],Y=i*UH*T,end=5+2*n,snow=i%6===5,won1=G[i]&&won(G[i]);b(g,0,Y,COLS*T,UH*T);
   for(let y=0;y<UH;y++)for(let x=0;x<COLS;x++){const q=(x*7+y*13+i*5)%11,X=x*T,V=Y+y*T;if(q%3===0){b(g2,X+3+q%5,V+5,2,1);b(g2,X+9,V+11-q%4,2,1)}}
   /* Roads: along the lessons, and down the main road to the next town */
@@ -309,6 +333,7 @@ function chart(night){
   if(!i){tree(0,Y+T,leaf);tree(0,Y+2*T,leaf);tree(0,Y+3*T,leaf);tree(T,Y+2*T,leaf);tree(0,Y,leaf);tree(T,Y,leaf)}else cave(0,Y+2*T,false);
   town(3*T,Y,i,won1);bloom(3*T,Y+3*T,HUE[i%6]);bloom(4*T,Y+3*T,HUE[i%6]);
   if(i<N.length-1)cave(end*T,Y+2*T,true);else{const X=end*T,V=Y+2*T;b(K,X+2,V+8,12,8);b('#cfc4d4',X+3,V+9,10,6);draw(c,'.....k.....|....kyk....|kkkkkykkkkk|kyyyyyyyyyk|.kyyyyyyyk.|..kyyyyyk..|.kyyykyyyk.|.kyyk.kyyk.|.kkk...kkk.',X+2,V-1,0)}
+  const U=G[i]?.L,gm=U?.[n-1];if(!U||gm.gym){const s=stop(i,n-1);b(g,s.x-T,Y+(i?0:T),3*T,i?2*T:T);gym(s.x-8,Y+2,i,!U?0:done(gm)?2:left(U)?0:1)}
   for(let j=0;j<n;j++){const s=stop(i,j),d=G[i]&&done(G[i].L[j]);disc(K,s.x+8,s.y+8,6);disc(d?HUE[i%6]:'#fffbe9',s.x+8,s.y+8,4);if(d)b('#ffffff99',s.x+5,s.y+5,3,2)}});
  if(night){b('#14205a66',0,0,m.width,m.height);N.forEach((n,i)=>{for(const q of[7,33])b('#ffe27a',3*T+q+1,i*UH*T+19,6,6)})}
  return m}
@@ -346,16 +371,16 @@ function stroll(now){
   const dx=w.x-tok.x,dy=w.y-tok.y,d=Math.abs(dx)+Math.abs(dy);if(d)face=dx>0?'right':dx<0?'left':dy>0?'down':'up';
   if(d<=left){tok={x:w.x,y:w.y};left-=d;way.shift()}else{tok.x+=Math.sign(dx)*left;tok.y+=Math.sign(dy)*left;left=0}}
  if(way.length||fade>0)raf=requestAnimationFrame(stroll);else{last=0;face='down'}world()}
-const TOK=['Tok is still an egg. Earn a badge to hatch it.','Tok has hatched!','Tok can walk now.','Tok got a scarf.','Tok packed a blanket for the road.','Tok earned a crown. One badge to go!','Tok is fully grown. You have every badge!'];
+const TOK=['Tok is still an egg. Win a gym badge to hatch it.','Tok has hatched!','Tok can walk now.','Tok got a scarf.','Tok packed a blanket for the road.','Tok earned a crown. One badge to go!','Tok is fully grown. You have every badge!'];
 function dev(cave){
  if(!G.length)return;
- if(!moved){const i=G.findIndex(g=>!won(g));gu=i<0?G.length-1:i;gl=Math.max(0,G[gu].L.findIndex(l=>!done(l)))}
+ if(!moved){const i=G.findIndex(g=>!g.L.every(done));gu=i<0?G.length-1:i;gl=Math.max(0,G[gu].L.findIndex(l=>!done(l)))}
  gu=Math.min(gu,G.length-1);const g=G[gu],l=g.L[gl=Math.min(gl,g.L.length-1)],n=wins();
- $('s-unit').textContent=g.name;$('s-count').textContent=`${g.L.filter(done).length}/${g.L.length}`;
- $('s-sel').textContent=`${done(l)?'✓':'▸'} ${NO.get(l.id)} ${l.title}`;
- $('s-pips').replaceChildren(...g.L.map((x,i)=>el('i',null,(done(x)?'on ':'')+(i===gl?'cur':''))));
+ $('s-unit').textContent=g.name;$('s-count').textContent=(x=>`${x.filter(done).length}/${x.length}`)(g.L.filter(isL));
+ $('s-sel').textContent=`${done(l)?'✓':'▸'} ${full(l,NO)}${l.gym?': '+gymSays(l,g.L):''}`;
+ $('s-pips').replaceChildren(...g.L.map((x,i)=>el('i',null,(done(x)?'on ':'')+(x.gym?'gym ':'')+(i===gl?'cur':''))));
  $('tok').textContent=TOK[n===G.length?6:Math.min(n,5)];
- $('badges').replaceChildren(...G.map((g,i)=>{const a=el('a'),k=g.L.filter(done).length,[x,...y]=g.name.split(':');a.href='#syllabus';a.append(badge(i,won(g)),el('span',y.join(':').trim()||x),el('small',won(g)?'Badge earned':`${k} of ${g.L.length}`));a.addEventListener('click',e=>{e.preventDefault();const lp=!$('v-plans').hidden;$((lp?'lu-':'un-')+(i+1))?.scrollIntoView()});return a}));
+ $('badges').replaceChildren(...G.map((g,i)=>{const a=el('a'),ls=g.L.filter(isL),k=ls.filter(done).length,[x,...y]=g.name.split(':');a.href='#syllabus';a.append(badge(i,won(g)),el('span',y.join(':').trim()||x),el('small',won(g)?'Badge earned':k===ls.length&&g.L.some(l=>l.gym)?'Gym is open':`${k} of ${ls.length}`));a.addEventListener('click',e=>{e.preventDefault();const lp=!$('v-plans').hidden;$((lp?'lu-':'un-')+(i+1))?.scrollIntoView()});return a}));
  $('place').textContent=PLACE[gu]||'';paint();const q=gu+'.'+gl;if(q!==at){at=q;route2(cave)}if(!raf){last=0;raf=requestAnimationFrame(stroll)}
 }
 function press(k){
@@ -375,7 +400,7 @@ $('world').addEventListener('click',e=>{if(!G.length||!tok)return;const b=$('wor
 setInterval(()=>{if(!document.hidden&&!still.matches&&!raf){beat++;world()}},600);
 const theme=new MutationObserver(()=>{paint();world()});theme.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});mqDark.addEventListener('change',()=>{paint();world()});
 paint();world();
-function openPlan(id){const g=el('button','Full lesson plan');g.type='button';g.addEventListener('click',()=>{goTo=id;location.hash='lesson-plans'});return g}
+function openPlan(id){const g=el('button',D.lessons.find(l=>l.id===id)?.gym?'See the challenges':'Full lesson plan');g.type='button';g.addEventListener('click',()=>{goTo=id;location.hash='lesson-plans'});return g}
 function cap(){
  const b=$('cap');b.replaceChildren();
  for(const l of caps()){const ps=D.progress.filter(p=>p.lesson===l.id),p=ps.find(p=>p.status==='passed')||ps.find(p=>p.status==='in_progress')||ps[0],k=M[p?.status]?p.status:'not_started';
@@ -387,38 +412,38 @@ function head(){
  document.documentElement.style.setProperty('--n',Math.max(D.machines.length,1));
 }
 function plan(){
- if(!D.lessons)return;const L=units(),no=nums(L),box=$('plan');box.replaceChildren();cap();
+ if(!D.lessons)return;const L=units(),only=L.filter(isL),no=nums(L),box=$('plan');box.replaceChildren();cap();
  if(!L.length){$('sum').textContent='No lessons yet.';$('next').textContent='';return}
- const blank=!D.progress.length;$('sum').textContent=blank?`${L.length} lessons in ${new Set(L.map(l=>l.unit)).size} units, plus an optional capstone`:`${L.filter(done).length} of ${L.length} lessons learned`;
+ const blank=!D.progress.length;$('sum').textContent=blank?`${only.length} lessons in ${new Set(L.map(l=>l.unit)).size} units, each ending in a gym test, plus an optional capstone`:`${only.filter(done).length} of ${only.length} lessons learned`;
  const n=L.find(l=>!done(l)),now=n&&D.machines.some(m=>st(n.id,m.id)==='in_progress');
- $('next').textContent=n?`${blank?'Start with':now?'In progress':'Next up'}: ${no.get(n.id)} ${n.title}`:'Every lesson is done.';
- for(const s of document.querySelectorAll('[data-u]')){const u=L.filter(l=>unitNo(l)===+s.dataset.u);s.textContent=blank?`Unit ${s.dataset.u}: ${u.length} lessons`:`Unit ${s.dataset.u}: ${u.filter(done).length} of ${u.length}`}
+ $('next').textContent=n?`${blank?'Start with':now?'In progress':'Next up'}: ${full(n,no)}`:L.some(l=>l.gym)?'Every lesson is done and every gym is won.':'Every lesson is done.';
+ for(const s of document.querySelectorAll('[data-u]')){const u=only.filter(l=>unitNo(l)===+s.dataset.u);s.textContent=blank?`Unit ${s.dataset.u}: ${u.length} lessons`:`Unit ${s.dataset.u}: ${u.filter(done).length} of ${u.length}`}
  let u,mod;NO=no;G=[];
  for(const l of L){
-  if(l.unit!==u){u=l.unit;const U=L.filter(x=>x.unit===u),k=U.filter(done).length,s=el('section',null,'mod'),c=el('div',null,'cap');s.id='un-'+(G.length+1);s.style.setProperty('--c',HUE[G.length%6]);c.append(badge(G.length,k===U.length),el('h3',u||''),el('span',`${k} of ${U.length} learned`));mod=el('div');s.append(c,mod);box.append(s);G.push({name:u||'',L:U})}
+  if(l.unit!==u){u=l.unit;const U=L.filter(x=>x.unit===u),ls=U.filter(isL),k=ls.filter(done).length,s=el('section',null,'mod'),c=el('div',null,'cap');s.id='un-'+(G.length+1);s.style.setProperty('--c',HUE[G.length%6]);c.append(badge(G.length,U.every(done)),el('h3',u||''),el('span',`${k} of ${ls.length} learned`));mod=el('div');s.append(c,mod);box.append(s);G.push({name:u||'',L:U})}
   const d=el('details'),s=el('summary',null,'row');d.id='ls-'+l.id;d.open=open.has(l.id);
   d.addEventListener('toggle',()=>d.open?open.add(l.id):open.delete(l.id));
-  s.append(el('span',`${no.get(l.id)} ${l.title||l.id}`));
+  const nm=el('span',full(l,no));if(l.gym){d.className='gym';nm.append(el('small',gymSays(l,G[G.length-1].L)))}s.append(nm);
   for(const m of D.machines){const k=st(l.id,m.id),b=el('b',M[k][0],k);b.setAttribute('role','img');b.title=`${m.name||m.id}: ${M[k][1]}`;b.setAttribute('aria-label',b.title);s.append(b)}
-  const x=el('div',null,'more');x.append(el('p','Goal: '+(l.goal||'')),el('p','Test: '+(l.test||'')),el('p','Counts as learned on: '+mainOf(l).map(label).join(' or '),'soft'));
+  const x=el('div',null,'more');x.append(el('p','Goal: '+(l.goal||'')),el('p',(l.gym?'To win: ':'Test: ')+(l.test||'')),el('p',(l.gym?'Can be won on: ':'Counts as learned on: ')+mainOf(l).map(label).join(' or '),'soft'));
   const dl=el('dl');
   for(const m of D.machines){const p=prog(l.id,m.id),t=[l.notes?.[m.id]??l.notes?.[m.kind],p&&`${M[st(l.id,m.id)][1]}${p.date?', '+p.date:''}${p.notes?': '+p.notes:''}`].filter(Boolean);if(t.length){const dd=el('dd');dd.append(...t.map(v=>el('div',v)));dl.append(el('dt',m.name||m.id),dd)}}
   if(dl.children.length)x.append(dl);x.append(openPlan(l.id));d.append(s,x);mod.append(d)}
  dev();
 }
-const PF=[['before','Before you start'],['covers','What’s covered'],['steps','Session outline'],['commands','Key commands'],['terms','New terms'],['safety','Safety']];
+const PF=[['before','Before you start'],['covers','What’s covered'],['steps','Session outline'],['commands','Key commands'],['terms','New terms'],['safety','Safety'],['grading','Scoring and retakes']];
 function lps(){
  if(!D.lessons||$('v-plans').hidden)return;
  const pr=cfg.planReview||{},rv=el('ul');rv.append(...D.machines.map(m=>el('li',`${m.name||m.id}: ${pr[m.id]?'reviewed '+pr[m.id]:'not reviewed yet'}`)));$('review').replaceChildren(rv);
  const L=units(),no=nums(L),box=$('lp');box.replaceChildren();
- const one=(l,num)=>{const a=el('article'),p=l.plan||{};a.id='lp-'+l.id;a.append(el('h4',(num?num+' ':'')+(l.title||l.id)));
+ const one=(l,num)=>{const a=el('article'),p=l.plan||{};a.id='lp-'+l.id;a.append(el('h4',num||l.title||l.id));
   if(p.sessions)a.append(el('p','Time: '+p.sessions,'soft'));a.append(el('p','Goal: '+(l.goal||'')));
-  for(const[k,t]of PF){const v=p[k];if(!v?.length)continue;a.append(el('h5',t));
+  for(const[k,t]of PF){const v=p[k];if(!v?.length)continue;a.append(el('h5',l.gym&&k==='steps'?'The challenges':l.gym&&k==='covers'?'What it draws on':t));
    if(Array.isArray(v)){const li=el(k==='steps'?'ol':'ul');for(const x of v){const i=el('li');k==='commands'?i.append(el('code',x)):i.textContent=x;li.append(i)}a.append(li)}else a.append(el('p',v))}
-  a.append(el('h5','Hands-on test'),el('p',l.test||''));
+  a.append(el('h5',l.gym?'To win':'Hands-on test'),el('p',l.test||''));
   for(const[k,v]of Object.entries(l.notes||{}))a.append(el('p',`${label(k)}: ${v}`,'soft'));
   return a};
- let u,k=0;for(const l of L){if(l.unit!==u){u=l.unit;const t=el('h3');t.id='lu-'+(k+1);t.append(badge(k,L.filter(x=>x.unit===u).every(done)),el('span',u||''));k++;box.append(t)}box.append(one(l,no.get(l.id)))}
+ let u,k=0;for(const l of L){if(l.unit!==u){u=l.unit;const t=el('h3');t.id='lu-'+(k+1);t.append(badge(k,L.filter(x=>x.unit===u).every(done)),el('span',u||''));k++;box.append(t)}box.append(one(l,full(l,no)))}
  if(caps().length)box.append(el('h3','Capstone (optional)'),...caps().map(l=>one(l)));
  paint();
  if(goTo){const t=$('lp-'+goTo);goTo=null;t?.scrollIntoView()}

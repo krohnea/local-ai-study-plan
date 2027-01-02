@@ -3,16 +3,17 @@
 A free study plan for learning how AI works by running a small one on your own computer.
 You learn the three parts separately (the model, the engine that runs it, and the interface
 you type into), then put them together. After that the chat model plays a Pokémon game, and
-you train two small AIs of your own to compare with it. There are 29 lessons in 6 units,
-plus an optional radio project at the end.
+you train two small AIs of your own to compare with it. There are 32 lessons in 6 units.
+Each unit ends at a gym, a unit test that earns a badge. There's an optional radio project
+at the end.
 
 ## What's here
 
 | File | What it is |
 |---|---|
-| [STUDY-PLAN.md](STUDY-PLAN.md) | Every lesson in full, readable right here on GitHub |
-| `index.html` | The study plan as a web page: a pixel-art game map of the lessons, the syllabus, sources and teacher guide |
-| `lessons.json` | The lessons the page loads. Keep it beside `index.html` |
+| [STUDY-PLAN.md](STUDY-PLAN.md) | Every lesson and gym in full, readable right here on GitHub |
+| `index.html` | The study plan as a web page: a pixel-art game map of the lessons and gyms, the syllabus, sources and teacher guide |
+| `lessons.json` | The lessons and gyms the page loads. Keep it beside `index.html` |
 | [LICENSE](LICENSE) | The free-to-use terms (CC0 1.0) |
 
 ## Ways to use it
@@ -35,7 +36,7 @@ website hosting for public repositories), in your copy of this repository:
 
 | | On GitHub | In your own copy on claude.ai |
 |---|---|---|
-| Read every lesson | Yes | Yes |
+| Read every lesson and gym | Yes | Yes |
 | Copy the setup prompt | Yes | Yes |
 | Save progress and session notes | No | Yes |
 
